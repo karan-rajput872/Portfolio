@@ -53,3 +53,17 @@ Baseline inspection and Puppeteer DOM measurement across 8 viewports (`1920px`, 
   - **Before:** 22 escaping text elements at `1920px`, `1440px`, and `1280px`; 0 console errors.
   - **After:** **0 page horizontal overflow** and **0 escaping text elements** across all 8 viewports (`1920`, `1440`, `1280`, `1024`, `768`, `430`, `390`, `360px`) in both dark and light themes; **0 console errors**.
 - **Visual Screenshot Inspection:** Verified `skills_after_{dark,light}_{1440,1920,768,390,360}.png` — confirmed crisp SVG rendering, aligned category headers, full-width 3-column `Currently Learning` row on desktop, single-line `In Progress` pill at `360px`, and readable light/dark contrast.
+
+---
+
+## 4. Stage-2 Visual Refinement & 9-Viewport QA
+
+- **Typography & Visual Hierarchy (`css/extensions.css`):**
+  - Standardized `.exp-item-top` to a consistent vertical stack (`flex-direction: column; align-items: flex-start; gap: 2px;`) so every skill card shares identical vertical rhythm regardless of name length.
+  - Restrained `.exp-item-role` to subtle muted monospace (`var(--text-muted)` in dark mode, `#475569` in light mode) so the technology name and description lead the visual hierarchy.
+  - Refined `.skill-context-tag` (`border-radius: 6px; line-height: 1.35; font-size: 0.7rem`) so multi-line labels wrap cleanly without oversized pill capsules.
+- **Light-Theme Brand Logo Contrast (`js/skill-icons.js`, `css/extensions.css`):**
+  - Added `.svg-react-accent` / `.svg-react-stroke` (`#087ea4`) and `.svg-tailwind-accent` (`#0284c7`) overrides under `[data-theme="light"]` for crisp contrast on light card surfaces.
+- **9-Viewport & Dual-Theme Verification:**
+  - Verified `1920`, `1440`, `1280`, `1024`, `768`, `430`, `390`, `375`, and `360px` in both **dark** and **light** themes: **0 horizontal overflow**, **0 escaping text elements**, **0 broken SVGs**, and **0 console errors**.
+  - Visually inspected all 7 stage-2 screenshots (`skills_stage2_dark_{1440,1920,768,390,360}.png` and `skills_stage2_light_{1440,390}.png`).

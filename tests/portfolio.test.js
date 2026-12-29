@@ -101,6 +101,43 @@ test('Dynamic metrics match underlying records', () => {
     assert.equal(map.hackathons, data.hackathons.filter(h => h.statusType !== 'upcoming').length);
 });
 
+test('Hackathons & Competitions reconciliation, new entries, and integrity', () => {
+    const data = loadPortfolioData();
+    const hackathons = data.hackathons;
+    assert.equal(hackathons.length, 11, 'Expected 11 total competition records (10 completed/progressed/submitted/prototype + 1 upcoming)');
+
+    // No duplicate Agentic AI Hackathon record
+    const agenticEntries = hackathons.filter(h => /agentic ai/i.test(h.title));
+    assert.equal(agenticEntries.length, 1, 'Agentic AI Hackathon must not be duplicated');
+    assert.match(agenticEntries[0].status, /Certificate Received/i);
+    assert.match(agenticEntries[0].project, /LearnLoop AI/i);
+
+    // RR Selector Hackathon
+    const rr = hackathons.find(h => h.title === 'RR Selector Hackathon');
+    assert.ok(rr, 'RR Selector Hackathon should be present');
+    assert.equal(rr.statusType, 'completed');
+    assert.equal(rr.project, '');
+
+    // Code Relay 5.0
+    const cr = hackathons.find(h => h.title === 'Code Relay 5.0');
+    assert.ok(cr, 'Code Relay 5.0 should be present');
+    assert.equal(cr.statusType, 'shortlisted');
+    assert.equal(cr.status, 'Round 2 Selected');
+    assert.equal(cr.venue, 'IIT Bhubaneswar');
+    assert.match(cr.description, /Round 1/i);
+    assert.match(cr.description, /Round 2/i);
+
+    // Upcoming distinction
+    const upcoming = hackathons.filter(h => h.statusType === 'upcoming');
+    assert.equal(upcoming.length, 1);
+    assert.equal(upcoming[0].title, 'Hack On-Line 2027');
+
+    // No fabricated winner/award claims
+    for (const h of hackathons) {
+        assert.ok(!/\b(winner|1st place|first place|champion)\b/i.test(`${h.status} ${h.description}`), `Unverified winner claim on ${h.title}`);
+    }
+});
+
 test('Privacy: private email is not exposed in frontend files', () => {
     const frontendFiles = [
         'index.html',

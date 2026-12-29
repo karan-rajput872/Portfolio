@@ -674,6 +674,32 @@ window.portfolioData = {
             link: ""
         },
         {
+            title: "Code Relay 5.0",
+            organizer: "",
+            date: "",
+            venue: "IIT Bhubaneswar",
+            project: "",
+            role: "Participant",
+            status: "Round 2 Selected",
+            statusType: "shortlisted",
+            milestone: true,
+            description: "Successfully completed Round 1 and progressed to Round 2 (upcoming stage at IIT Bhubaneswar).",
+            tags: ["Round 1 Completed", "Round 2 Selected", "Venue: IIT Bhubaneswar"],
+            link: ""
+        },
+        {
+            title: "RR Selector Hackathon",
+            organizer: "",
+            date: "",
+            project: "",
+            role: "Participant",
+            status: "Completed",
+            statusType: "completed",
+            description: "Participated in the RR Selector Hackathon and completed all required competition work.",
+            tags: ["Participation Completed", "Required Work Completed"],
+            link: ""
+        },
+        {
             title: "Clone Hackathon",
             organizer: "Clone Hackathon",
             date: "2026 (Decision scheduled 31 Dec 2026)",
@@ -727,10 +753,11 @@ window.portfolioData = {
             date: "2026",
             project: "LearnLoop AI (Challenge 02)",
             role: "Full-Stack & Agentic AI Developer",
-            status: "Completed",
+            status: "Completed · Certificate Received",
             statusType: "completed",
-            description: "Built and deployed an adaptive DSA exam-prep tutor with a 7-tool bounded agent loop, Bayesian mastery DAG, SM-2 spaced repetition, and Wispr Flow speech cleaning.",
-            tags: ["Agentic AI", "FastAPI", "React 19", "SM-2"],
+            certificateReceived: true,
+            description: "Built and deployed an adaptive DSA exam-prep tutor with a 7-tool bounded agent loop, Bayesian mastery DAG, SM-2 spaced repetition, and Wispr Flow speech cleaning. Official participation certificate received.",
+            tags: ["Agentic AI", "FastAPI", "React 19", "SM-2", "Certificate Received"],
             link: "https://learnloop-ai-one.vercel.app/"
         },
         {

@@ -884,6 +884,7 @@ function renderAchievements() {
         const organizerBadge = ach.organizer ? `<span class="achievement-badge">${escapeHTML(ach.organizer)}</span>` : '';
         const statusBadge = ach.status ? `<span class="achievement-status-badge ${escapeHTML(statusType)}">${escapeHTML(ach.status)}</span>` : '';
         const dateBadge = ach.date ? `<span class="achievement-year-badge">${escapeHTML(ach.date)}</span>` : '';
+        const venueBadge = ach.venue ? `<span class="achievement-venue-badge">Venue: ${escapeHTML(ach.venue)}</span>` : '';
         const roleBadge = ach.role ? `<span class="achievement-role-badge">Role: ${escapeHTML(ach.role)}</span>` : '';
 
         const subtitleHtml = ach.project
@@ -898,12 +899,17 @@ function renderAchievements() {
             ? `<div class="achievement-actions"><a href="${escapeHTML(ach.link)}" ${ach.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-sm btn-outline"><span>View Evidence</span></a></div>`
             : '';
 
+        const cardClasses = ach.milestone
+            ? 'achievement-card achievement-card--milestone reveal revealed'
+            : 'achievement-card reveal revealed';
+
         return `
-            <div class="achievement-card reveal revealed">
+            <div class="${cardClasses}">
                 <div class="achievement-content">
                     <div class="achievement-badges-row">
                         ${organizerBadge}
                         ${statusBadge}
+                        ${venueBadge}
                         ${dateBadge}
                         ${roleBadge}
                     </div>
@@ -1346,18 +1352,24 @@ function renderResume() {
 
     // Only include completed/submitted/prototype hackathons (never mark upcoming as completed achievements)
     const resumeHackathons = (hackathons || []).filter(h => h.statusType !== 'upcoming');
-    const achHtml = resumeHackathons.map(ach => `
+    const achHtml = resumeHackathons.map(ach => {
+        const subParts = [];
+        if (ach.project) subParts.push(`Project: ${escapeHTML(ach.project)}`);
+        if (ach.venue) subParts.push(`Venue: ${escapeHTML(ach.venue)}`);
+        if (ach.status) subParts.push(escapeHTML(ach.status));
+        return `
         <div class="resume-entry">
             <div class="resume-entry-header">
                 <div>
                     <h4 class="resume-entry-title">${escapeHTML(ach.title)}</h4>
-                    <span class="resume-entry-subtitle">Project: ${escapeHTML(ach.project || '')} &bull; ${escapeHTML(ach.status || '')}</span>
+                    <span class="resume-entry-subtitle">${subParts.join(' &bull; ')}</span>
                 </div>
                 <span class="resume-entry-date">${escapeHTML(ach.date || '')}</span>
             </div>
             <p class="resume-entry-desc">${escapeHTML(ach.description)}</p>
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     const skillRowsHtml = ((skills && skills.categories) || []).map(cat => `
         <div class="resume-skill-row">
