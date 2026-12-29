@@ -16,9 +16,41 @@ function loadPortfolioData() {
 }
 
 test('JS files pass Node syntax check', () => {
-    const files = ['data/portfolio-data.js', 'js/theme.js', 'script.js', 'api/contact.js', 'server.js'];
+    const files = ['data/portfolio-data.js', 'js/theme.js', 'js/skill-icons.js', 'script.js', 'api/contact.js', 'server.js'];
     for (const f of files) {
         execSync(`node --check "${path.join(root, f)}"`, { stdio: 'pipe' });
+    }
+});
+
+test('Technical Expertise skills and icon mappings are complete', () => {
+    const data = loadPortfolioData();
+    const iconsCode = fs.readFileSync(path.join(root, 'js/skill-icons.js'), 'utf8');
+    const sandbox = { window: {} };
+    vm.createContext(sandbox);
+    vm.runInContext(iconsCode, sandbox);
+    const icons = sandbox.window.SkillIcons;
+
+    assert.ok(icons, 'window.SkillIcons should be defined');
+    assert.equal(data.skills.categories.length, 6, 'Expected 6 skill categories');
+    assert.equal(data.skills.currentlyLearning.length, 3, 'Expected 3 currently learning topics');
+
+    let totalItems = 0;
+    for (const cat of data.skills.categories) {
+        const catSvg = icons.getCategoryIcon(cat.id);
+        assert.ok(catSvg.startsWith('<svg'), `Missing category SVG for ${cat.id}`);
+        for (const item of cat.items) {
+            totalItems++;
+            assert.ok(item.name && item.note, `Skill item missing name or note in ${cat.id}`);
+            assert.equal(icons.hasMapping(item.name), true, `Missing explicit icon mapping for "${item.name}"`);
+            const svg = icons.getSkillIcon(item.name);
+            assert.ok(svg.startsWith('<svg'), `Invalid SVG returned for "${item.name}"`);
+        }
+    }
+    assert.equal(totalItems, 31, 'Expected 31 total skills across 6 categories');
+
+    for (let i = 0; i < data.skills.currentlyLearning.length; i++) {
+        const topicSvg = icons.getLearningIcon(i);
+        assert.ok(topicSvg.startsWith('<svg'), `Missing learning SVG at index ${i}`);
     }
 });
 

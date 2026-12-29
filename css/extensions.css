@@ -456,24 +456,303 @@
 [data-theme="light"] .achievement-status-badge.upcoming { color: #b45309; }
 
 /* --------------------------------------------------------------------------
-   8. SKILLS CONTEXT LABELS
+   8. TECHNICAL EXPERTISE REFINEMENT (ICONS, CARDS, GRID, OVERFLOW FIX)
    -------------------------------------------------------------------------- */
+#skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+#skills .expertise-card-r1 {
+    grid-column: auto;
+}
+
+#skills .expertise-card-learning {
+    grid-column: 1 / -1;
+}
+
+#skills .expertise-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: visible;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#skills .expertise-card:hover {
+    transform: none;
+    border-color: rgba(249, 115, 22, 0.38);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+#skills .exp-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#skills .exp-card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+#skills .exp-card-icon-box {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--accent-muted);
+    border: 1px solid rgba(249, 115, 22, 0.22);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#skills .exp-card-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+#skills .exp-card-badge,
+#skills .status-pulse-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .skill-context-tag {
     font-size: 0.72rem;
     font-family: var(--font-mono);
     color: var(--accent);
     background: var(--accent-muted);
-    padding: 2px 8px;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    padding: 3px 10px;
     border-radius: var(--radius-full);
     display: inline-block;
-    margin-bottom: 10px;
+    align-self: flex-start;
+    margin-bottom: 14px;
 }
 
-.skill-item-note {
+#skills .exp-items-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+#skills .exp-item-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 11px 13px;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#skills .exp-item-row:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(249, 115, 22, 0.26);
+}
+
+#skills .exp-item-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+#skills .exp-item-icon svg {
+    width: 22px;
+    height: 22px;
     display: block;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 2px;
+}
+
+#skills .exp-item-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#skills .exp-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+}
+
+#skills .exp-item-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+#skills .exp-item-role {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    white-space: normal;
+    text-align: left;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+#skills .skill-item-note {
+    display: block;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Currently Learning Full-Width Section */
+#skills .expertise-card-learning .exp-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0 0 16px;
+}
+
+#skills .exp-items-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#skills .exploring-mini-card {
+    min-width: 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#skills .exploring-mini-card:hover {
+    border-color: rgba(249, 115, 22, 0.3);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+#skills .exploring-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#skills .exploring-mini-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--accent-muted);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#skills .exploring-mini-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+#skills .exploring-mini-desc {
+    margin: 0;
+    font-size: 0.825rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+/* Light Theme Contrast & Surface Refinements */
+[data-theme="light"] #skills .expertise-card:hover {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] #skills .exp-item-row,
+[data-theme="light"] #skills .exploring-mini-card {
+    background: rgba(15, 23, 42, 0.025);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] #skills .exp-item-row:hover,
+[data-theme="light"] #skills .exploring-mini-card:hover {
+    background: rgba(15, 23, 42, 0.045);
+    border-color: rgba(234, 88, 12, 0.3);
+}
+
+[data-theme="light"] #skills .exp-item-role,
+[data-theme="light"] #skills .skill-context-tag {
+    color: #c2410c;
+}
+
+[data-theme="light"] #skills .exp-card-icon-box,
+[data-theme="light"] #skills .exploring-mini-icon {
+    color: #c2410c;
+    border-color: rgba(234, 88, 12, 0.25);
+}
+
+/* Responsive Breakpoints for Technical Expertise */
+@media (max-width: 1099px) {
+    #skills .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    #skills .exp-items-3col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    #skills .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    #skills .exp-items-3col {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #skills .expertise-card {
+        padding: 20px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #skills .expertise-card,
+    #skills .exp-item-row,
+    #skills .exploring-mini-card {
+        transition: none !important;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -501,17 +780,6 @@
    10. MOBILE OVERFLOW SAFEGUARDS (<= 600px)
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
-    .exp-item-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .exp-item-role {
-        white-space: normal;
-        text-align: left;
-    }
-
     .resume-entry-header {
         flex-direction: column;
         align-items: flex-start;

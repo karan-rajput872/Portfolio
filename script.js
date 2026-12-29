@@ -307,30 +307,37 @@ function renderSkills() {
         return;
     }
 
+    const icons = window.SkillIcons || null;
+
     let cardsHtml = categories.map(cat => {
-        const itemsHtml = (cat.items || []).map(item => `
+        const catIconHtml = icons ? icons.getCategoryIcon(cat.id) : '';
+        const itemsHtml = (cat.items || []).map(item => {
+            const skillIconHtml = icons ? icons.getSkillIcon(item.name) : '';
+            return `
             <div class="exp-item-row">
-                <div class="exp-item-left">
-                    <span class="exp-item-name">${escapeHTML(item.name)}</span>
-                    ${item.note ? `<span class="skill-item-note">${escapeHTML(item.note)}</span>` : ''}
+                <span class="exp-item-icon" aria-hidden="true">${skillIconHtml}</span>
+                <div class="exp-item-body">
+                    <div class="exp-item-top">
+                        <span class="exp-item-name">${escapeHTML(item.name)}</span>
+                        <span class="exp-item-role">${escapeHTML(item.context || 'Used in projects')}</span>
+                    </div>
+                    ${item.note ? `<p class="skill-item-note">${escapeHTML(item.note)}</p>` : ''}
                 </div>
-                <span class="exp-item-role">${escapeHTML(item.context || 'Used in projects')}</span>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
 
         return `
             <div class="expertise-card expertise-card-r1 reveal revealed">
-                <div>
-                    <div class="exp-card-header">
-                        <div class="exp-card-header-left">
-                            <h3 class="exp-card-title">${escapeHTML(cat.title)}</h3>
-                        </div>
-                        <span class="exp-card-badge">${(cat.items || []).length} Skills</span>
+                <div class="exp-card-header">
+                    <div class="exp-card-header-left">
+                        ${catIconHtml ? `<span class="exp-card-icon-box" aria-hidden="true">${catIconHtml}</span>` : ''}
+                        <h3 class="exp-card-title">${escapeHTML(cat.title)}</h3>
                     </div>
-                    ${cat.level ? `<span class="skill-context-tag">${escapeHTML(cat.level)}</span>` : ''}
-                    <div class="exp-items-stack">
-                        ${itemsHtml}
-                    </div>
+                    <span class="exp-card-badge">${(cat.items || []).length} Skills</span>
+                </div>
+                ${cat.level ? `<span class="skill-context-tag">${escapeHTML(cat.level)}</span>` : ''}
+                <div class="exp-items-stack">
+                    ${itemsHtml}
                 </div>
             </div>
         `;
@@ -338,28 +345,31 @@ function renderSkills() {
 
     const exploringItems = (portfolioData.skills && portfolioData.skills.currentlyLearning) || [];
     if (exploringItems.length > 0) {
-        const exploringHtml = exploringItems.map(item => `
+        const learningCatIcon = icons ? icons.getCategoryIcon('learning') : '';
+        const exploringHtml = exploringItems.map((item, idx) => {
+            const topicIcon = icons ? icons.getLearningIcon(idx) : '';
+            return `
             <div class="exploring-mini-card">
                 <div class="exploring-mini-top">
+                    ${topicIcon ? `<span class="exploring-mini-icon" aria-hidden="true">${topicIcon}</span>` : ''}
                     <span class="exploring-mini-title">${escapeHTML(item.topic)}</span>
                 </div>
                 <p class="exploring-mini-desc">${escapeHTML(item.description || '')}</p>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
 
         cardsHtml += `
-            <div class="expertise-card expertise-card-r2 reveal revealed">
-                <div>
-                    <div class="exp-card-header">
-                        <div class="exp-card-header-left">
-                            <h3 class="exp-card-title">Currently Learning</h3>
-                        </div>
-                        <span class="status-pulse-pill"><span class="status-pulse-dot" aria-hidden="true"></span>In Progress</span>
+            <div class="expertise-card expertise-card-r2 expertise-card-learning reveal revealed">
+                <div class="exp-card-header">
+                    <div class="exp-card-header-left">
+                        ${learningCatIcon ? `<span class="exp-card-icon-box" aria-hidden="true">${learningCatIcon}</span>` : ''}
+                        <h3 class="exp-card-title">Currently Learning</h3>
                     </div>
-                    <p class="exp-card-desc">Core computer science and engineering domains under active study.</p>
-                    <div class="exp-items-2col">
-                        ${exploringHtml}
-                    </div>
+                    <span class="status-pulse-pill"><span class="status-pulse-dot" aria-hidden="true"></span>In Progress</span>
+                </div>
+                <p class="exp-card-desc">Core computer science and engineering domains under active study.</p>
+                <div class="exp-items-3col">
+                    ${exploringHtml}
                 </div>
             </div>
         `;
