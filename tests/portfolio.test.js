@@ -161,6 +161,21 @@ test('Hackathons & Competitions reconciliation, new entries, and integrity', () 
     }
 });
 
+test('Education reflects 4th Semester status and hides old coursework', () => {
+    const data = loadPortfolioData();
+    const btech = data.education.find(e => e.level === 'B.Tech');
+    assert.ok(btech, 'B.Tech education record should exist');
+    assert.equal(btech.degree, 'Bachelor of Technology');
+    assert.equal(btech.field, 'Computer Science Engineering');
+    assert.match(btech.specialization, /Artificial Intelligence & Machine Learning/i);
+    assert.match(btech.institution, /Kalinga Institute of Industrial Technology/i);
+    assert.equal(btech.academicYear, '4th Semester');
+    assert.equal(btech.status, 'Currently Pursuing');
+    assert.equal(btech.showCurrentCoursework, false);
+    assert.equal(btech.coursework, undefined);
+    assert.equal(Array.isArray(btech.previousCoursework) && btech.previousCoursework.length, 6);
+});
+
 test('Privacy: private email is not exposed in frontend files', () => {
     const frontendFiles = [
         'index.html',

@@ -800,11 +800,11 @@ function renderEducation() {
                 ? `${edu.startYear} – ${edu.expectedGraduation}`
                 : (edu.period || '');
 
-            // Status: "2nd Year • Currently Pursuing"
+            // Status: "4th Semester • Currently Pursuing"
             const statusText = [edu.academicYear, edu.status].filter(Boolean).join(' • ');
 
-            // Coursework Subsection: "Current Coursework"
-            const courseworkHtml = (edu.coursework && edu.coursework.length > 0)
+            // Coursework Subsection: rendered only when active current coursework is enabled
+            const courseworkHtml = (edu.showCurrentCoursework !== false && edu.coursework && edu.coursework.length > 0)
                 ? `
                     <div class="edu-coursework-section">
                         <h4 class="edu-coursework-title">Current Coursework</h4>
@@ -1440,11 +1440,13 @@ function renderResume() {
                 </div>
             </section>
 
+            ${(btech && btech.showCurrentCoursework !== false && courseworkList.length > 0) ? `
             <!-- Current Coursework -->
             <section class="resume-block">
-                <h4 class="resume-block-title">Current 2nd-Year Coursework</h4>
+                <h4 class="resume-block-title">Current Coursework</h4>
                 <p class="resume-text resume-coursework-line">${escapeHTML(courseworkList.join(', '))}</p>
             </section>
+            ` : ''}
 
             <!-- Technical Skills -->
             <section class="resume-block">

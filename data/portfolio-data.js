@@ -809,8 +809,9 @@ window.portfolioData = {
             institution: "Kalinga Institute of Industrial Technology (KIIT)",
             location: "Bhubaneswar, Odisha, India",
             status: "Currently Pursuing",
-            academicYear: "2nd Year",
-            coursework: [
+            academicYear: "4th Semester",
+            showCurrentCoursework: false,
+            previousCoursework: [
                 "Data Structures (DS)",
                 "Probability and Statistics (PS)",
                 "Digital System Design (DSD)",
