@@ -15,3 +15,24 @@
 7. **CLICKBAIT:** Clearly identifies `Shubham-singh1712/Clickbait` as a team repository and scopes role to `Backend / Cryptography / Security`.
 8. **Adobe Express Crash Course:** Issuer left omitted (`""`) because PDF stream text could not be verified.
 9. **Static Resume PDF (`assets/resume/Priyanshu_Karan_Resume.pdf`):** Original file preserved untouched; on-page HTML/print resume is fully synchronized.
+
+
+---
+
+## Certificate Collection Expansion (16 → 19 Verified Credentials)
+
+Integrated three newly supplied, verified certificates into `assets/certificates/` and `data/portfolio-data.js`:
+
+1. **Agentic AI Hackathon '26 — Certificate of Participation**
+   - **Issuer:** Product Space | **Date:** November 3, 2026 | **Certificate ID:** `PSCERT-E100181G168453`
+   - **Category:** `Hackathons & Competitions` | **Asset:** `assets/certificates/agentic-ai-hackathon-26.webp`
+   - **Hackathon Integration:** Linked to the existing `Product Space × Wispr Flow Agentic AI Hackathon '26` record (`LearnLoop AI (Challenge 02)`) without creating a duplicate competition entry.
+2. **Mock Company Assessment - Deloitte NLA**
+   - **Issuer:** Naukri Campus | **Date:** December 27, 2026 | **Certificate ID:** `6b315952f4b9ea3b9b722eaa`
+   - **Category:** `Professional & Design` | **Type:** Certificate of Participation | **Asset:** `assets/certificates/naukri-campus-deloitte-nla.pdf`
+   - **Accuracy Note:** Represents participation in a mock company assessment hosted by Naukri Campus (not Deloitte employment or professional certification).
+3. **Data Science & Analytics**
+   - **Issuer:** HP LIFE (HP Foundation) | **Date:** December 20, 2026 | **Serial Number:** `1e5e1a76-8e33-4b6c-b8a6-c9d1d36d7563`
+   - **Category:** `AI & Machine Learning` | **Type:** Certificate of Completion | **Asset:** `assets/certificates/hp-life-data-science-analytics.pdf`
+
+**Counts:** `19` total certificates (`AI & Machine Learning`: 5, `Programming & Development`: 3, `Cloud & Security`: 3, `Hackathons & Competitions`: 3, `Professional & Design`: 5). External verification URLs are omitted because none were supplied on the source documents.

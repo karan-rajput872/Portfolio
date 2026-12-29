@@ -599,7 +599,7 @@ function renderResearch() {
 }
 
 /**
- * Render Certifications Section (All 16 Real Certificates with Search & Category Filter)
+ * Render Certifications Section (All Verified Certificates with Search & Category Filter)
  */
 function renderCertifications(activeCategory = 'all', searchQuery = '') {
     const container = document.getElementById('certificationsContainer');

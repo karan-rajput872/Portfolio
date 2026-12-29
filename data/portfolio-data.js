@@ -756,6 +756,8 @@ window.portfolioData = {
             status: "Completed · Certificate Received",
             statusType: "completed",
             certificateReceived: true,
+            certificateFile: "assets/certificates/agentic-ai-hackathon-26.webp",
+            certificateId: "PSCERT-E100181G168453",
             description: "Built and deployed an adaptive DSA exam-prep tutor with a 7-tool bounded agent loop, Bayesian mastery DAG, SM-2 spaced repetition, and Wispr Flow speech cleaning. Official participation certificate received.",
             tags: ["Agentic AI", "FastAPI", "React 19", "SM-2", "Certificate Received"],
             link: "https://learnloop-ai-one.vercel.app/"
@@ -832,6 +834,23 @@ window.portfolioData = {
     ],
 
     certifications: [
+        {
+            name: "Data Science & Analytics",
+            title: "Data Science & Analytics",
+            category: "AI & Machine Learning",
+            organization: "HP LIFE (HP Foundation)",
+            issuer: "HP LIFE",
+            type: "Certificate of Completion",
+            recipient: "Priyanshu Karan",
+            issueDate: "20 December 2026",
+            date: "2026-12-20",
+            credentialId: "1e5e1a76-8e33-4b6c-b8a6-c9d1d36d7563",
+            idLabel: "Certificate Serial Number",
+            credentialUrl: "",
+            certificateFile: "assets/certificates/hp-life-data-science-analytics.pdf",
+            description: "Completed the HP LIFE online course covering data science and analytics practices, methodologies, tools, and data-driven business decision-making.",
+            skills: ["Data Science", "Analytics", "Data-Driven Decision Making"]
+        },
         {
             name: "SkillQuest - Generative AI Literacy",
             title: "SkillQuest - Generative AI Literacy",
@@ -980,6 +999,26 @@ window.portfolioData = {
             description: "Completion certificate for Exam Prep Plan Overview: AWS Certified Data Engineer - Associate (DEA-C01 - English). (Exam preparation plan completion, not AWS certified status)."
         },
         {
+            name: "Agentic AI Hackathon '26 — Certificate of Participation",
+            title: "Certificate of Participation — Agentic AI Hackathon '26",
+            shortName: "Agentic AI Hackathon '26",
+            category: "Hackathons & Competitions",
+            organization: "Product Space",
+            issuer: "Product Space",
+            type: "Certificate of Participation",
+            recipient: "Priyanshu Karan",
+            issueDate: "November 3, 2026",
+            date: "2026-11-03",
+            credentialId: "PSCERT-E100181G168453",
+            idLabel: "Certificate ID",
+            credentialUrl: "",
+            certificateFile: "assets/certificates/agentic-ai-hackathon-26.webp",
+            relatedEvent: "Product Space × Wispr Flow Agentic AI Hackathon '26",
+            relatedProject: "LearnLoop AI",
+            description: "Certificate of Participation for Agentic AI Hackathon '26, associated with the LearnLoop AI submission (Challenge 02).",
+            skills: ["Agentic AI", "Full-Stack Development", "FastAPI", "React"]
+        },
+        {
             name: "ML Challenge Hack4Hack 2026 — Certificate of Participation",
             title: "ML Challenge Hack4Hack 2026 — Certificate of Participation",
             shortName: "ML Challenge Hack4Hack 2026",
@@ -1053,6 +1092,24 @@ window.portfolioData = {
             credentialUrl: "",
             certificateFile: "assets/certificates/Certificate for Social Media Content and Stratergy.pdf",
             description: "Adobe Training Program under the Skill for All program, an initiative by Ladli Foundation Trust in partnership with Adobe Digital Academy."
+        },
+        {
+            name: "Mock Company Assessment - Deloitte NLA",
+            title: "Certificate of Participation — Mock Company Assessment - Deloitte NLA",
+            shortName: "Mock Company Assessment - Deloitte NLA",
+            category: "Professional & Design",
+            organization: "Naukri Campus",
+            issuer: "Naukri Campus",
+            type: "Certificate of Participation",
+            recipient: "Priyanshu Karan",
+            issueDate: "27 December 2026",
+            date: "2026-12-27",
+            credentialId: "6b315952f4b9ea3b9b722eaa",
+            idLabel: "Certificate ID",
+            credentialUrl: "",
+            certificateFile: "assets/certificates/naukri-campus-deloitte-nla.pdf",
+            description: "Certificate of Participation for the Mock Company Assessment - Deloitte NLA hosted by Naukri Campus (practice assessment, not Deloitte employment or professional certification).",
+            skills: ["Technical Assessment", "Problem Solving", "Aptitude"]
         },
         {
             name: "Adobe Express Crash Course",

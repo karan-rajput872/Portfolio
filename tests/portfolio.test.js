@@ -79,9 +79,9 @@ test('Portfolio data integrity: unique projects, valid URLs, existing assets', (
     }
 });
 
-test('Certifications integrity: all 16 files exist with zero duplicates', () => {
+test('Certifications integrity: all 19 files exist with zero duplicates', () => {
     const data = loadPortfolioData();
-    assert.equal(data.certifications.length, 16, 'Expected 16 verified certificates');
+    assert.equal(data.certifications.length, 19, 'Expected 19 verified certificates');
     const seenFiles = new Set();
     for (const cert of data.certifications) {
         assert.ok(cert.certificateFile, `Missing certificateFile for ${cert.name}`);
@@ -89,6 +89,24 @@ test('Certifications integrity: all 16 files exist with zero duplicates', () => 
         seenFiles.add(cert.certificateFile);
         assert.ok(fs.existsSync(path.join(root, cert.certificateFile)), `Certificate file not found: ${cert.certificateFile}`);
     }
+
+    const agenticCert = data.certifications.find(c => c.certificateFile === 'assets/certificates/agentic-ai-hackathon-26.webp');
+    assert.ok(agenticCert, 'Agentic AI Hackathon certificate must be present');
+    assert.equal(agenticCert.credentialId, 'PSCERT-E100181G168453');
+    assert.equal(agenticCert.category, 'Hackathons & Competitions');
+
+    const naukriCert = data.certifications.find(c => c.certificateFile === 'assets/certificates/naukri-campus-deloitte-nla.pdf');
+    assert.ok(naukriCert, 'Naukri Campus Deloitte NLA certificate must be present');
+    assert.equal(naukriCert.credentialId, '6b315952f4b9ea3b9b722eaa');
+    assert.equal(naukriCert.category, 'Professional & Design');
+
+    const hpCert = data.certifications.find(c => c.certificateFile === 'assets/certificates/hp-life-data-science-analytics.pdf');
+    assert.ok(hpCert, 'HP LIFE Data Science & Analytics certificate must be present');
+    assert.equal(hpCert.credentialId, '1e5e1a76-8e33-4b6c-b8a6-c9d1d36d7563');
+    assert.equal(hpCert.category, 'AI & Machine Learning');
+
+    const agenticHackathon = data.hackathons.find(h => /agentic ai/i.test(h.title));
+    assert.equal(agenticHackathon.certificateFile, 'assets/certificates/agentic-ai-hackathon-26.webp');
 });
 
 test('Dynamic metrics match underlying records', () => {
