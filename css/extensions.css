@@ -527,3 +527,12 @@
         flex: 1 1 100%;
     }
 }
+
+@media print {
+    .research-section,
+    .theme-toggle-btn,
+    .controls-toolbar,
+    .additional-work-wrap {
+        display: none !important;
+    }
+}
