@@ -14,877 +14,8 @@
 /* ==========================================================================
    1. CENTRALIZED PORTFOLIO DATA
    ========================================================================== */
-const portfolioData = {
-    // ----------------------------------------------------------------------
-    // PERSONAL INFORMATION
-    // ----------------------------------------------------------------------
-    personal: {
-        name: "Priyanshu Karan",
-        role: "Computer Science Engineering Student",
-        institution: "KIIT",
-        badge: "Student Developer • Tech Enthusiast",
-        tagline: "Exploring technology, building practical solutions, and continuously developing my skills through hands-on experience.",
-        aboutJourney: [
-            "I'm a second-year Computer Science Engineering student at <span class=\"narrative-highlight\">Kalinga Institute of Industrial Technology (KIIT)</span>, interested in understanding how technology works and turning ideas into practical solutions.",
-            "My journey revolves around programming, software development, problem-solving, and exploring emerging technologies. I enjoy learning through <span class=\"narrative-highlight\">hands-on projects, technical challenges, and continuous experimentation</span>.",
-            "I'm particularly interested in Artificial Intelligence, Machine Learning, Web Development, and the evolving possibilities of technology."
-        ],
-        philosophy: "I believe meaningful growth comes from curiosity, consistent practice, and the willingness to build, experiment, and learn from every challenge.",
-        // Optional profile image: Place an image in assets/images/profile.jpg and set path here.
-        // If left empty (""), the website safely continues working normally with the developer terminal card.
-        profileImage: "assets/images/profile.jpg"
-    },
-
-    // ----------------------------------------------------------------------
-    // DEVELOPER PROFILE (STEP 4I: DEVELOPER.JSON SOURCE OF TRUTH)
-    // ----------------------------------------------------------------------
-    developer: {
-        name: "Priyanshu Karan",
-        role: "Computer Science Engineering Student",
-        degree: "B.Tech — Computer Science Engineering",
-        tagline: "Building, Learning & Exploring Technology",
-        heroContent: "Exploring technology, building practical solutions, and continuously developing my skills through hands-on experience.",
-        institution: "Kalinga Institute of Industrial Technology (KIIT)",
-        year: "2nd Year — Currently Pursuing",
-        interests: [
-            "Programming",
-            "Web Development",
-            "Artificial Intelligence",
-            "Emerging Technologies",
-            "Cybersecurity"
-        ],
-        currentStatus: "Open to Opportunities"
-    },
-
-    // ----------------------------------------------------------------------
-    // PORTFOLIO STATISTICS (PART 2 VERIFIED METRICS)
-    // ----------------------------------------------------------------------
-    stats: [
-        {
-            id: "projects",
-            label: "PROJECTS BUILT",
-            value: 6,
-            displayValue: "6",
-            description: "Verified academic, competition, and research projects"
-        },
-        {
-            id: "certifications",
-            label: "CERTIFICATES EARNED",
-            value: 16,
-            displayValue: "16",
-            description: "Official credentials across CS, AI, Cloud & Security"
-        },
-        {
-            id: "deployments",
-            label: "LIVE DEPLOYMENTS",
-            value: 3,
-            displayValue: "3",
-            description: "Verified live project demo deployments (FindIt, CLICKBAIT, Dark Store Strategy)"
-        },
-        {
-            id: "repositories",
-            label: "CODE REPOSITORIES",
-            value: 6,
-            suffix: "+",
-            displayValue: "6+",
-            description: "Active repositories and open-source project codebases"
-        }
-    ],
-
-    // ----------------------------------------------------------------------
-    // RESUME CONFIGURATION (STEP 4H PROFESSIONAL RESUME SYSTEM)
-    // ----------------------------------------------------------------------
-    resume: {
-        headline: "Computer Science Engineering Student | AI & ML Enthusiast",
-        summary: "Computer Science Engineering undergraduate (B.Tech 2nd Year) at KIIT with a dedicated focus on Artificial Intelligence and Machine Learning. Building a solid foundation in programming, data structures, and web development, complemented by practical hackathon and project exposure including backend cryptography and digital communication verification in Smart India Hackathon 2026 Internal Round. Committed to continuous technical growth demonstrated through certified learning in programming, cloud foundations, and cybersecurity.",
-        languages: [
-            "English",
-            "Hindi"
-        ],
-        available: true,
-        path: "assets/resume/Priyanshu_Karan_Resume.pdf",
-        file: "assets/resume/Priyanshu_Karan_Resume.pdf"
-    },
-
-    // ----------------------------------------------------------------------
-    // CONTACT & SOCIAL INFORMATION (STEP 4E VERIFIED CONTACT DETAILS)
-    // ----------------------------------------------------------------------
-    contact: {
-        email: "priyanshukaran25@gmail.com",
-        location: "Bhubaneswar, Odisha, India",
-        linkedin: "https://www.linkedin.com/in/priyanshu-karan-417202390/",
-        github: "https://github.com/karan-rajput872"
-    },
-
-    // Centralized backwards-compatibility alias for socialLinks
-    get socialLinks() {
-        return {
-            linkedin: this.contact.linkedin,
-            github: this.contact.github,
-            email: this.contact.email
-        };
-    },
-
-    // ----------------------------------------------------------------------
-    // CURRENT SKILLS
-    // ----------------------------------------------------------------------
-    // HOW TO ADD A NEW SKILL:
-    // Simply add a string (e.g. "SQL") into the appropriate array below.
-    // The website automatically generates the skill badge!
-    skills: {
-        programming: [
-            "C",
-            "Python"
-        ],
-        webDevelopment: [
-            "HTML",
-            "CSS",
-            "JavaScript"
-        ],
-        tools: [
-            "Git",
-            "GitHub"
-        ],
-        aiMl: [
-            "Machine Learning",
-            "Generative AI",
-            "AI-Assisted Tools",
-            "Data Analysis"
-        ]
-    },
-
-    // ----------------------------------------------------------------------
-    // CURRENTLY EXPLORING (LEARNING ROADMAP)
-    // ----------------------------------------------------------------------
-    // Topics and areas you are actively exploring and developing.
-    // These appear clearly marked as active learning in About Me and Skills.
-    currentlyLearning: [
-        "Data Structures & Algorithms",
-        "JavaScript",
-        "Artificial Intelligence / Machine Learning",
-        "Web Development"
-    ],
-    currentlyExploring: [
-        {
-            topic: "Data Structures & Algorithms",
-            status: "In Progress",
-            description: "Algorithmic thinking, complexity analysis, and linear/non-linear structures through coursework.",
-            icon: "dsa"
-        },
-        {
-            topic: "JavaScript (ES6+)",
-            status: "In Progress",
-            description: "Modern asynchronous paradigms, DOM performance, and web application logic.",
-            icon: "javascript"
-        },
-        {
-            topic: "AI / Machine Learning",
-            status: "In Progress",
-            description: "Foundational predictive modeling and competitive challenge problem-solving.",
-            icon: "ml"
-        },
-        {
-            topic: "Web Development",
-            status: "In Progress",
-            description: "Responsive frontend engineering, semantic UI design, and web accessibility standards.",
-            icon: "web"
-        }
-    ],
-
-    // ----------------------------------------------------------------------
-    // PROJECTS (STEP 4C VERIFIED PROJECTS INTEGRATION)
-    // ----------------------------------------------------------------------
-    // HOW TO ADD A NEW PROJECT:
-    // Simply copy an object and add it to this array:
-    // {
-    //     title: "Project Name",
-    //     category: "Category Name",
-    //     status: "Completed" | "In Progress" | "Planned" | "In Development",
-    //     description: "Project summary...",
-    //     technologies: ["Tech1", "Tech2"],
-    //     githubUrl: "", // Add repo URL when available, or leave ""
-    //     liveUrl: "",   // Add live demo URL when available, or leave ""
-    //     image: "",     // Optional screenshot path, or leave ""
-    //     featured: false
-    // }
-    projects: [
-        {
-            title: "FindIt — Smart Lost & Found Platform",
-            subtitle: "\"Don't lose hope. Find what matters.\"",
-            category: "Full Stack & Applied AI",
-            context: "Campus Platform",
-            status: "Completed",
-            statusType: "completed",
-            description: "FindIt is a smart lost and found platform designed to help people report, discover, and recover misplaced belongings through an organized digital system with intelligent assistance.",
-            overview: "FindIt is a full-stack smart lost and found platform designed to simplify reporting, discovering, and recovering misplaced belongings. It helps users report lost or found items, discover matching reports with AI assistance, submit confidential ownership claims, and coordinate the recovery process.",
-            problemSolution: "Traditional lost and found processes make tracking missing items and contacting finders difficult; FindIt provides centralized reporting, semantic matching, and secure ownership claim verification.",
-            capabilities: [
-                "AI-powered semantic item matching with similarity explanations",
-                "Multi-attribute search and category filtering of reported items",
-                "Photo-based item reporting with confidential ownership claim proofs",
-                "In-platform communication, activity notifications and recovery tracking"
-            ],
-            role: "Full Stack & Applied AI Developer",
-            roleDetail: "Designed and engineered the complete end-to-end platform architecture: built the high-performance FastAPI backend with SQLAlchemy 2.0 ORM and dual SQLite/PostgreSQL support, developed the modern React and TypeScript frontend, implemented the AI-powered semantic matching engine with multi-attribute similarity analysis and match explanations, integrated Cloudinary media handling and Google OAuth / JWT authentication, and deployed the full system across Vercel and Render.",
-            technologies: [
-                "React",
-                "TypeScript",
-                "FastAPI",
-                "Python",
-                "PostgreSQL",
-                "SQLAlchemy",
-                "Cloudinary",
-                "JWT Auth"
-            ],
-            keyFeatures: [
-                "Lost and Found Reporting: Users can report lost and found belongings with descriptions, images, categories, and location details.",
-                "Browse, Search and Filtering: Users can browse reported items and search or filter listings based on relevant information.",
-                "AI-Powered Semantic Matching: The platform identifies potentially matching lost and found reports using semantic matching and provides match explanations.",
-                "Secure Authentication: JWT-based authentication, protected routes, and Google Sign-In.",
-                "Ownership Verification and Claims: Users can submit claims using confidential ownership information. Item owners can review and respond to claims.",
-                "In-Platform Messaging: Users can communicate through the platform during the recovery process.",
-                "Notifications: Users receive notifications about relevant activities and claim updates.",
-                "Secure Item Recovery: The platform supports a transparent handover and item recovery process."
-            ],
-            securityConcepts: [
-                "Salted Bcrypt password hashing & stateless PyJWT Bearer authorization",
-                "Google Sign-In OAuth 2.0 integration & protected API endpoints",
-                "Confidential claim proof masking (403 Forbidden for third parties)",
-                "Cloudinary signed media uploads & MIME type validation",
-                "CORS origin restrictions & environment secret isolation"
-            ],
-            teamContext: "Engineered as a full-stack production platform with automated testing, deployed with a React/TypeScript frontend on Vercel and a FastAPI/PostgreSQL backend on Render.",
-            githubUrl: "https://github.com/karan-rajput872/findit-smart-lost-and-found",
-            liveUrl: "https://findit-production.vercel.app",
-            liveButtonText: "Live Demo",
-            githubButtonText: "GitHub Repository",
-            image: "assets/images/findit_cover.png",
-            imageAlt: "FindIt Smart Lost and Found Platform interface showing the item discovery and reporting experience.",
-            featured: true
-        },
-        {
-            title: "CLICKBAIT — Digital Verification Platform",
-            subtitle: "\"Don't Guess. Verify.\"",
-            category: "Smart India Hackathon 2026",
-            context: "Internal Round",
-            status: "Internal Round Completed",
-            statusType: "completed",
-            description: "A student-focused digital verification platform designed to help users assess potentially suspicious communications, including emails, circulars, fee updates, and URLs, before trusting them.",
-            overview: "A student-focused digital verification platform designed to help users assess potentially suspicious communications, including emails, scholarship notices, examination circulars, fee updates, internship messages, and URLs, before trusting or acting on them.",
-            problemSolution: "Students routinely encounter deceptive academic notices and phishing links; CLICKBAIT inspects submitted text, URLs, and media to extract forensic evidence and explain risk indicators in plain language.",
-            capabilities: [
-                "Suspicious message and URL authenticity verification",
-                "Evidence extraction and cryptographic tampering checks",
-                "AI-assisted explanations and forensic verification indicators",
-                "Support for raw messages, circular text, and URL authenticity"
-            ],
-            role: "Backend / Cryptography / Security",
-            roleDetail: "Contributed to backend verification logic including Ed25519-based cryptographic signing and verification, SHA-256 hashing, canonical payload generation, public-key verification, expiry checking, revocation checking, tamper detection, and zero-PII blockchain registry concepts.",
-            technologies: [
-                "Node.js",
-                "Python",
-                "Ed25519",
-                "SHA-256",
-                "Cryptography",
-                "Backend Security"
-            ],
-            keyFeatures: [
-                "Suspicious message and URL verification across student communication channels.",
-                "Evidence extraction and authenticity analysis with cryptographic verification.",
-                "AI-assisted risk explanations and forensic indicators in accessible language.",
-                "Tamper detection and canonical payload hashing for digital records."
-            ],
-            securityConcepts: [
-                "Ed25519 signing and verification",
-                "SHA-256 hashing",
-                "Canonical payload generation",
-                "Public-key verification",
-                "Expiry checking",
-                "Revocation checking",
-                "Tamper detection",
-                "Zero-PII blockchain registry concepts"
-            ],
-            teamContext: "The project involved frontend, backend, OCR, AI-assisted analysis, and forensic verification components. Developed collaboratively for the Smart India Hackathon 2026 Internal Round.",
-            githubUrl: "",
-            liveUrl: "https://lnkd.in/g23EDkZE",
-            liveButtonText: "Live Demo",
-            image: "assets/images/clickbait_cover.png",
-            imageAlt: "CLICKBAIT digital verification platform interface showing suspicious communication analysis.",
-            featured: true
-        },
-        {
-            title: "Planet Hunters — Find New Worlds in Stellar Data",
-            subtitle: "\"Exploring Stellar Signals Through Machine Learning\"",
-            category: "Machine Learning / Artificial Intelligence",
-            context: "HACK4HACK 2026 — ML Challenge",
-            status: "Round 1 Completed · Shortlisted for Round 2",
-            statusType: "completed",
-            description: "An astronomy-focused machine learning project focused on identifying potential planetary signals and classifying space telescope stellar observations across 25,000 light curves.",
-            overview: "Planet Hunters is an end-to-end machine learning and telemetry solution developed for the HACK4HACK ML Challenge that classifies space telescope stellar light curves into astrophysical categories. Operating across 25,000 stars, the pipeline implements astronomical cotrending to eliminate systematic detector drift, extracts 88 domain features, and trains a gradient-boosted ensemble.",
-            problemSolution: "Raw telescope light curves suffer from thermal breathing and camera pointing jitter; the pipeline applies astro-cotrending, extracts 88 physical features, and trains a gradient-boosted ensemble.",
-            capabilities: [
-                "Astro-cotrending systematic noise correction across detector channels",
-                "88 domain-engineered features across transit, astrometric & harmonic pillars",
-                "Heterogeneous tri-model ensemble (LightGBM, HistGradientBoosting, CatBoost)",
-                "Deterministic 14-point submission schema validation & telemetry dashboards"
-            ],
-            role: "Machine Learning Engineer & Web Application Developer",
-            roleDetail: "Designed and engineered the full competition pipeline: developed camera/CCD astro-cotrending reducing systematic drift by 60.3% and lifting detector generalization from 0.5161 to 0.6336; extracted 88 domain features across 4 physical pillars (cotrended summary stats, transit BLS SNR, astrometric centroid in-dip shift vetting, and Fourier harmonics); evaluated candidates via leak-free 5-fold stratified cross-validation; trained the champion tri-architecture ensemble (50% LGBM + 40% HistGB + 10% CatBoost); developed an automated 14-point schema validator guaranteeing deterministic predictions; and built a dual telemetry platform with an interactive Next.js 16 web application and Python Streamlit mission control.",
-            technologies: [
-                "Python",
-                "LightGBM",
-                "HistGradientBoosting",
-                "CatBoost",
-                "Scikit-Learn",
-                "Feature Engineering",
-                "Data Analysis"
-            ],
-            keyFeatures: [
-                "Astro-Cotrending: Subtracted instantaneous median flux and centroid vectors per channel, eliminating thermal breathing and spacecraft pointing jitter.",
-                "Domain-Informed Feature Engineering: Extracted 88 features across 4 pillars including 1-day rolling median detrending, transit dip SNR, and Fourier harmonic ratios.",
-                "Tri-Architecture Ensemble: Blended leaf-wise LightGBM (50%), depth-wise regularized HistGradientBoosting (40%), and CatBoost oblivious trees (10%).",
-                "Dual Cross-Validation Rigor: Evaluated using both 5-Fold Stratified OOF (0.6455 Macro F1) and Stratified Detector-Channel CV (0.6336 Macro F1).",
-                "Automated Schema Validator: 14 automated schema and physics checks validating formatting, bounds, non-null values, and astronomical class distribution.",
-                "Dual Telemetry Platform: Modern Next.js 16 scientific web application and interactive Streamlit mission control dashboard."
-            ],
-            metrics: [
-                "0.6455 Out-of-Fold Macro F1 across 18,000 training stars",
-                "0.6336 Detector-Channel Generalization F1 (holding out unseen hardware)",
-                "60.3% Reduction in Kolmogorov-Smirnov train-to-test feature distribution drift",
-                "14 / 14 Automated Submission Schema & Physics Checks Passed",
-                "7,000 Deterministic Test Sample Predictions (SHA-256 Verified)"
-            ],
-            teamContext: "ML Challenge Hack4Hack 2026 entry for Planet Hunters (Round 2 Shortlisted). Cleared Round 1 and shortlisted for Round 2 (Certificate of Participation received; Round 2 participation not completed). All experiment records, cross-validation artifacts, telemetry dashboards, and verified submission files preserved in repository.",
-            githubUrl: "https://github.com/karan-rajput872/Planet-Hunters-Round1",
-            githubButtonText: "GitHub Repository",
-            detailUrl: "planet-hunters.html",
-            detailButtonText: "View Project",
-            liveUrl: "https://planet-hunters-round1.vercel.app/",
-            liveButtonText: "Live Demo",
-            image: "assets/images/planet-hunters/project_cover.png",
-            imageAlt: "Planet Hunters machine learning platform interface showing astronomical data analysis and classification.",
-            featured: true
-        },
-        {
-            title: "Dark Store Private-Label Defence Strategy",
-            subtitle: "\"Defending National FMCG Margins in Delhi NCR Quick Commerce\"",
-            category: "Business Strategy Research",
-            context: "Unstop — Prompt to Podium",
-            status: "Completed / Participated",
-            statusType: "completed",
-            description: "A competition-based business strategy research project examining how a national dairy brand can defend its market position against private-label competition in Delhi NCR's quick-commerce ecosystem.",
-            overview: "A competition-based business strategy research project for Unstop Prompt to Podium examining how a national dairy brand can defend its market position against platform private-label encroachment in Delhi NCR. The research analyzes quick-commerce platform dual identity, channel contribution economics, priority customer segmentation, multi-scenario cohort financials, and a phased implementation roadmap.",
-            problemSolution: "Algorithmic downranking and margin erosion threaten FMCG brands in quick commerce; the research models channel economics and provides a 5-pillar cold-chain and SKU defence roadmap.",
-            capabilities: [
-                "Quick-commerce unit economics and 24-month customer cohort financial model",
-                "FMCG retail channel margin and trade distribution analysis (4.5% QC vs 25% retail)",
-                "5-point strategic defence framework for batch QR traceability and SKU architecture",
-                "Executive 14-slide research presentation developed with Kreyato AI"
-            ],
-            role: "Lead Researcher & Business Strategist",
-            roleDetail: "Conducted competitive market research across Delhi NCR dark-store clusters, evaluated platform listing economics and FMCG distribution data, constructed a 24-month customer cohort financial model with sensitivity scenarios, engineered a 5-point strategic defence framework, and delivered an executive 14-slide presentation on Kreyato AI.",
-            technologies: [
-                "Business Research",
-                "Financial Modelling",
-                "Strategic Analysis",
-                "Market Research",
-                "Competitive Analysis",
-                "Data Interpretation"
-            ],
-            keyFeatures: [
-                "Quick-Commerce Market Context: Sized national dairy ($31.95B) and Delhi NCR ($558.5B at 14.79% CAGR) alongside 3,500+ dark store density.",
-                "Private-Label Threat Analysis: Analyzed platform algorithmic downranking, 10–15% pricing discounts, and platform dual identity.",
-                "Customer Segmentation (ICPs): Identified Priority ICP 1 (Health-Conscious Urban Families) and Priority ICP 2 (Convenience Professionals).",
-                "Channel Contribution Economics: Quantified margin disparity between Quick Commerce (4.5%), Traditional Retail (25.04%), and D2C (25.56%).",
-                "24-Month Cohort Model: Modeled unit economics showing base-case ROI of -50.6% and Year-1 LTV/CAC of 1.12x on ₹1,148L investment.",
-                "Five Strategic Recommendations: Formulated R1 (Freshness & Traceability), R2 (SKU Architecture), R3 (Platform JBPs), R4 (LTV Engine), and R5 (Channel Realignment).",
-                "Phased Implementation Roadmap: Structured into Immediate (0–3M), Medium (3–12M), and Long-Term (12+M) phases.",
-                "Enterprise Risk Register: Matrix of Commercial, Operational, Regulatory, and Competitive risks with mitigation and monitoring metrics."
-            ],
-            teamContext: "Completed as a standalone competition research submission for Unstop Prompt to Podium: Research. Create. Present. Developed with research and presentation assistance from Kreyato AI.",
-            platformAttribution: "Research and presentation workflow developed with the assistance of <a href=\"https://kreyato.ai/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"project-attribution-link\">Kreyato AI</a>.",
-            githubUrl: "https://github.com/karan-rajput872/prompt-to-podium-dark-store-strategy",
-            githubButtonText: "GitHub Repository",
-            liveUrl: "https://prompt-to-podium-dark-store-strategy-priyanshukaran25-5139.vercel.app",
-            liveButtonText: "View Live Case Study",
-            presentationUrl: "https://kreyato.ai/s/8GzJFW3w",
-            presentationButtonText: "Research Presentation",
-            detailUrl: "dark-store-dairy-strategy.html",
-            detailButtonText: "Case Study Overview",
-            image: "assets/images/unstop_prompt_to_podium_cover.png",
-            imageAlt: "Dark Store Private-Label Defence Strategy — Unstop Prompt to Podium Presentation Cover Slide",
-            featured: true
-        },
-        {
-            title: "Personal Portfolio Website",
-            subtitle: "\"Centralized Professional Profile & Technical Showcase\"",
-            category: "Web Development",
-            context: "Active Production Site",
-            status: "Completed",
-            statusType: "completed",
-            description: "A responsive personal portfolio website built to showcase my academic journey, technical skills, projects, achievements, and verified certifications.",
-            overview: "A responsive personal portfolio website designed and developed from scratch to showcase my academic journey, verified technical certifications, engineering projects, hackathons, and research case studies. Engineered with a centralized Vanilla JavaScript architecture, the platform dynamically renders content from structured datasets while maintaining high accessibility, smooth transitions, and instant performance.",
-            problemSolution: "Heavy frontend frameworks create unnecessary bundle bloat for static portfolios; this site achieves instant loading, smooth micro-interactions, and ATS resume generation with zero external UI dependencies.",
-            capabilities: [
-                "Zero-framework Vanilla JS architecture with single-source-of-truth state",
-                "Full-spectrum responsive layout across desktop, tablet, and mobile viewports",
-                "Automated ATS-compliant PDF resume generation using headless Chromium",
-                "Verified credentials hub displaying 16 authentic certificates with direct links"
-            ],
-            role: "Full Stack Development | UI/UX Design | Performance & Integration",
-            roleDetail: "Designed and engineered the end-to-end portfolio: crafted the custom dark-theme design system with orange accent highlights, built the modular Vanilla JavaScript data-driven rendering pipeline, developed interactive modal dialogs and responsive navigation, configured Puppeteer for automated ATS PDF resume compilation, and set up continuous production deployment on Vercel and GitHub Pages.",
-            technologies: [
-                "HTML5",
-                "CSS3",
-                "JavaScript (ES6+)",
-                "Lenis Scroll",
-                "Puppeteer",
-                "Vercel"
-            ],
-            keyFeatures: [
-                "Responsive Cross-Device Layout: Engineered for seamless presentation across desktop (1600px+), tablet, and mobile (360px+).",
-                "Centralized Data Architecture: Single-source-of-truth state management rendering all sections dynamically in pure Vanilla JavaScript.",
-                "Projects & Case Study Showcase: Interactive project cards with authentic previews, live demo links, repository access, and deep-dive modal dialogs.",
-                "Verified Credentials Hub: Comprehensive showcase of 16 authentic credentials across CS, AI, Cloud, and Cybersecurity with direct verification links.",
-                "Dual Resume Experience: Interactive ATS-friendly on-page resume viewer accompanied by automated, downloadable PDF generation.",
-                "Functional Contact Integration: Client-side validated contact form ready for serverless delivery.",
-                "Zero-Framework Performance: Ultra-fast page loads, accessible semantic HTML5 markup, and smooth CSS micro-interactions."
-            ],
-            metrics: [
-                "100% Zero-Framework Implementation (Pure HTML5 / CSS3 / ES6+ JavaScript)",
-                "6 Projects & 16 Official Certifications Dynamically Managed",
-                "3 Verified Live Deployments & 6+ Code Repositories Integrated",
-                "Zero Horizontal Layout Overflow across all mobile viewports (down to 360px)",
-                "Automated 497 KB ATS-Compliant PDF Resume Synchronization"
-            ],
-            teamContext: "Solo project designed, architected, and continuously maintained by Priyanshu Karan. All code, design systems, and data pipelines are published in the open-source GitHub repository.",
-            githubUrl: "https://github.com/karan-rajput872/Portfolio",
-            githubButtonText: "GitHub Repository",
-            liveUrl: "https://portfolio-priyanshukaran25-5139.vercel.app",
-            liveButtonText: "Live Demo",
-            image: "assets/images/portfolio_website_cover.png",
-            imageAlt: "Personal portfolio website interface showing hero section, navigation, and developer profile.",
-            featured: true,
-            isCurrentSite: true
-        },
-        {
-            title: "Student Result System",
-            subtitle: "\"Academic Records & Grade Distribution Manager in C\"",
-            category: "C Programming",
-            context: "Academic Project",
-            status: "Completed",
-            statusType: "completed",
-            description: "A structured C programming project for managing, calculating, and presenting student academic performance and grade distributions.",
-            overview: "A structured C programming project for managing, calculating, and presenting student academic performance, aggregate subject scores, and overall grade distributions.",
-            problemSolution: "Managing student marks manually is prone to calculation errors; this utility automates grade computation, class averages, and tabular transcript formatting.",
-            capabilities: [
-                "Student record storage with structure arrays and field validation",
-                "Automatic grade calculation and GPA percentage evaluation",
-                "Formatted tabular console reporting with formatted score summaries"
-            ],
-            role: "Developer (Academic Project)",
-            roleDetail: "Implemented structured record keeping, grade calculation routines, and formatted tabular console output.",
-            technologies: [
-                "C",
-                "File I/O",
-                "Structures",
-                "Console UI"
-            ],
-            githubUrl: "",
-            liveUrl: "",
-            image: "",
-            featured: false
-        }
-    ],
-
-    // ----------------------------------------------------------------------
-    // CERTIFICATIONS (ALL 16 VERIFIED CERTIFICATES - CONNECTED TO REAL FILES)
-    // ----------------------------------------------------------------------
-    certifications: [
-        {
-            name: "Introduction to Critical Infrastructure Protection",
-            organization: "OPSWAT Academy",
-            type: "Introduction to CIP Program",
-            issueDate: "September 18, 2026",
-            expirationDate: "September 17, 2027",
-            credentialId: "urD6T7D062w",
-            cpeCredits: "0.50",
-            credentialUrl: "https://learn.opswatacademy.com/certificate/urD6T7D062w",
-            certificateFile: "assets/certificates/Introduction To CIP Certificate.png",
-            description: "Graduate of the Introduction to CIP Program covering cybersecurity frameworks, operational security principles, and protection of critical infrastructure systems."
-        },
-        {
-            name: "Roadmap to Become a Data Scientist at Amazon",
-            organization: "Coding Ninjas",
-            type: "Certificate of Participation",
-            issueDate: "", // Date not provided on certificate
-            credentialId: "563345",
-            idLabel: "Certificate Number",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Coding Ninja Certificate.jpg",
-            description: "Certificate of Participation for attending the career guidance and technical roadmap session on data science engineering paths and preparation strategies."
-        },
-        {
-            name: "CipherQuest",
-            organization: "Coding Ninjas — KIIT Chapter",
-            type: "Certificate of Participation",
-            issueDate: "", // Date not provided on certificate
-            credentialId: "", // ID not provided on certificate
-            credentialUrl: "",
-            certificateFile: "assets/certificates/CipherQuest_PRIYANSHU KARAN     .pdf",
-            description: "Certificate of participation in the CipherQuest event organized by Coding Ninjas : KIIT Chapter."
-        },
-        {
-            name: "C Programming Basics",
-            organization: "Simplilearn SkillUp",
-            type: "Certificate of Completion",
-            issueDate: "September 18, 2026",
-            credentialId: "10751843",
-            idLabel: "Certificate Code",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Skill Up Certificate.pdf",
-            description: "Foundational principles of procedural programming, variables, operators, memory handling, and logic building in C."
-        },
-        {
-            name: "CS105: Introduction to Python",
-            organization: "Saylor University",
-            type: "Certificate of Achievement",
-            issueDate: "September 21, 2026",
-            credentialId: "0943129131PK",
-            additionalInfo: "41 Hours | 76.00% Grade",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Introduction to Python.pdf",
-            description: "Core syntax, data types, control flow structures, and object-oriented programming concepts in Python."
-        },
-        {
-            name: "Making Accessible Designs",
-            organization: "Adobe Training Program / Ladli Foundation Trust",
-            type: "Certificate of Completion",
-            issueDate: "September 22, 2026",
-            credentialId: "311249718427",
-            idLabel: "UDIN",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Certificate for Making Accessible Design.pdf",
-            description: "Adobe Training Program under the Skill for All program, an initiative by Ladli Foundation Trust in partnership with Adobe Digital Academy."
-        },
-        {
-            name: "Social Media Content and Strategy",
-            organization: "Adobe Training Program / Ladli Foundation Trust",
-            type: "Certificate of Completion",
-            issueDate: "September 22, 2026",
-            credentialId: "859236139143",
-            idLabel: "UDIN",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Certificate for Social Media Content and Stratergy.pdf",
-            description: "Adobe Training Program under the Skill for All program, an initiative by Ladli Foundation Trust in partnership with Adobe Digital Academy."
-        },
-        {
-            name: "AWS Certified Developer - Associate Exam Prep Plan — Completion Certificate",
-            organization: "AWS Training & Certification",
-            type: "Completion Certificate",
-            issueDate: "September 23, 2026",
-            credentialId: "",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/AWS Training Certificate.pdf",
-            description: "Completion certificate for Exam Prep Plan Overview: AWS Certified Developer - Associate (DVA-C02 - English). (Exam preparation plan completion, not certified status)."
-        },
-        {
-            name: "AWS Certified Data Engineer - Associate Exam Prep Plan — Completion Certificate",
-            organization: "AWS Training & Certification",
-            type: "Completion Certificate",
-            issueDate: "September 23, 2026",
-            credentialId: "",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/AWS Training Certificate 2.pdf",
-            description: "Completion certificate for Exam Prep Plan Overview: AWS Certified Data Engineer - Associate (DEA-C01 - English). (Exam preparation plan completion, not certified status)."
-        },
-        {
-            name: "TCS iON Career Edge - Young Professional",
-            organization: "Tata Consultancy Services (TCS iON)",
-            type: "Certificate of Achievement",
-            startDate: "August 29, 2026",
-            endDate: "September 16, 2026",
-            issueDate: "September 16, 2026",
-            credentialId: "272697-33652636-1016",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Priyanshu_Karan_TCS_Certificate.pdf",
-            description: "Comprehensive professional program covering business communication, workplace thinking, IT foundational skills, business etiquette, and overview of AI."
-        },
-        {
-            name: "Adobe Express Crash Course",
-            title: "Adobe Express Crash Course",
-            organization: "",
-            issuer: "",
-            type: "Certificate of Completion",
-            issueDate: "28 September 2026",
-            date: "28 September 2026",
-            credentialId: "488148964977",
-            idLabel: "UDIN",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/Adobe Express Crash Course_Certificate.pdf",
-            file: "assets/certificates/Adobe Express Crash Course_Certificate.pdf",
-            description: "Completed the Adobe Express Crash Course on 28 September 2026.",
-            skills: [
-                "Adobe Express"
-            ]
-        },
-        {
-            name: "AWS Certified AI Practitioner — Exam Prep Plan",
-            title: "AWS Certified AI Practitioner — Exam Prep Plan",
-            organization: "AWS Training & Certification",
-            issuer: "AWS Training & Certification",
-            type: "Completion Certificate",
-            issueDate: "September 28, 2026",
-            date: "September 28, 2026",
-            credentialId: "",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/AWS Certified_Certificate.pdf",
-            file: "assets/certificates/AWS Certified_Certificate.pdf",
-            description: "Completed the Exam Prep Plan Overview for AWS Certified AI Practitioner (AIF-C01 - English). (Exam preparation plan completion, not certified status).",
-            skills: [
-                "Artificial Intelligence",
-                "AWS"
-            ]
-        },
-        {
-            name: "Basics of Data Structures and Algorithms",
-            title: "Basics of Data Structures and Algorithms",
-            organization: "Simplilearn SkillUp",
-            issuer: "Simplilearn SkillUp",
-            recipient: "Priyanshu Karan",
-            type: "Certificate of Completion",
-            issueDate: "7 October 2026",
-            date: "7 October 2026",
-            credentialId: "10854217",
-            idLabel: "Certificate Code",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/basics-of-data-structures-and-algorithms.pdf",
-            file: "assets/certificates/basics-of-data-structures-and-algorithms.pdf",
-            description: "Fundamental concepts of data structures and algorithms including linear and non-linear data structures, searching and sorting techniques, and algorithmic problem-solving.",
-            skills: [
-                "Data Structures",
-                "Algorithms",
-                "Problem Solving"
-            ]
-        },
-        {
-            name: "SkillQuest - Generative AI Literacy",
-            title: "SkillQuest - Generative AI Literacy",
-            organization: "Simplilearn SkillUp",
-            issuer: "Simplilearn SkillUp",
-            recipient: "Priyanshu Karan",
-            type: "Certificate of Accomplishment",
-            issueDate: "20 October 2026",
-            date: "20 October 2026",
-            credentialId: "23301860",
-            idLabel: "Certificate Number",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/skillquest-generative-ai-literacy.pdf",
-            file: "assets/certificates/skillquest-generative-ai-literacy.pdf",
-            description: "Comprehensive assessment evaluating practical understanding of generative AI fundamentals, large language models, prompt engineering, and ethical AI applications.",
-            skills: [
-                "Generative AI",
-                "Prompt Engineering",
-                "Artificial Intelligence"
-            ]
-        },
-        {
-            name: "AI Tools & Claude Workshop — Certificate of Completion",
-            title: "AI Tools & Claude Workshop — Certificate of Completion",
-            shortName: "AI Tools & Claude Workshop",
-            organization: "Be10x",
-            issuer: "Be10x",
-            recipient: "Priyanshu Karan",
-            type: "Certificate of Completion",
-            issueDate: "28 October 2026",
-            date: "28 October 2026",
-            credentialId: "",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/be10x-ai-tools-claude-workshop.pdf",
-            file: "assets/certificates/be10x-ai-tools-claude-workshop.pdf",
-            previewImage: "assets/certificates/be10x-ai-tools-claude-workshop-preview.png",
-            image: "assets/certificates/be10x-ai-tools-claude-workshop-preview.png",
-            description: "Successfully completed the Be10x AI Tools & Claude Workshop, gaining practical exposure to using AI tools for presentations, data analysis, coding, and debugging.",
-            resumeDesc: "Practical exposure to AI-assisted presentations, data analysis, coding, and debugging.",
-            skills: [
-                "Artificial Intelligence",
-                "Generative AI",
-                "Claude",
-                "AI-Assisted Coding",
-                "Data Analysis",
-                "AI Productivity Tools"
-            ]
-        },
-        {
-            name: "ML Challenge Hack4Hack 2026 — Certificate of Participation",
-            title: "ML Challenge Hack4Hack 2026 — Certificate of Participation",
-            shortName: "ML Challenge Hack4Hack 2026",
-            organization: "Hack4Hack",
-            issuer: "Hack4Hack",
-            recipient: "Priyanshu Karan",
-            team: "Kaalchakra",
-            type: "Certificate of Participation",
-            issueDate: "28 October 2026",
-            date: "28 October 2026",
-            credentialId: "0548DB0D",
-            idLabel: "Certificate ID",
-            credentialUrl: "",
-            certificateFile: "assets/certificates/hack4hack-2026-ml-challenge.pdf",
-            file: "assets/certificates/hack4hack-2026-ml-challenge.pdf",
-            previewImage: "assets/certificates/hack4hack-2026-ml-challenge-preview.png",
-            image: "assets/certificates/hack4hack-2026-ml-challenge-preview.png",
-            description: "Participated in the ML Challenge Hack4Hack 2026, organized by Hack4Hack, as a member of Team Kaalchakra. Successfully cleared Round 1 and was shortlisted for Round 2.",
-            resumeDesc: "Participated as a member of Team Kaalchakra; successfully cleared Round 1 and was shortlisted for Round 2.",
-            skills: [
-                "Machine Learning",
-                "Artificial Intelligence",
-                "Python",
-                "Problem Solving",
-                "Technical Competition"
-            ]
-        }
-    ],
-
-    // ----------------------------------------------------------------------
-    // EDUCATION (STEP 4D VERIFIED EDUCATION INTEGRATION)
-    // ----------------------------------------------------------------------
-    education: [
-        {
-            level: "B.Tech",
-            degree: "Bachelor of Technology",
-            field: "Computer Science Engineering",
-            specialization: "Artificial Intelligence & Machine Learning (AI & ML)",
-            institution: "Kalinga Institute of Industrial Technology (KIIT)",
-            status: "Currently Pursuing",
-            academicYear: "2nd Year",
-            startYear: "2025",
-            expectedGraduation: "2029",
-            coursework: [
-                "Probability and Statistics (PS)",
-                "Data Structures (DS)",
-                "Digital System Design (DSD)",
-                "Automata and Formal Languages (AFL)",
-                "Scientific and Technical Writing (STW)",
-                "Industrial 4.0 (IND)"
-            ]
-        },
-        {
-            level: "Class 12",
-            school: "Academic Global School",
-            board: "CBSE",
-            location: "Gorakhpur, Uttar Pradesh"
-        },
-        {
-            level: "Class 10",
-            school: "Creane Memorial High School",
-            board: "CBSE",
-            location: "Gaya, Bihar"
-        }
-    ],
-
-    // ----------------------------------------------------------------------
-    // ACHIEVEMENTS & ACTIVITIES (FINAL VERIFIED SIH 2026 INTEGRATION)
-    // ----------------------------------------------------------------------
-    achievements: [
-        {
-            title: "Smart India Hackathon 2026 — Internal Round",
-            project: "CLICKBAIT",
-            type: "Hackathon / Activity",
-            status: "Internal Round Completed",
-            year: "2026",
-            role: "Backend / Cryptography Security",
-            description: "Participated in the Smart India Hackathon 2026 Internal Round as part of the team behind CLICKBAIT, a student-focused digital verification platform for analyzing and verifying potentially suspicious digital communications.",
-            tags: [
-                "Backend Security",
-                "Cryptographic Verification",
-                "Ed25519",
-                "SHA-256",
-                "Integrity Verification",
-                "Tamper Detection",
-                "Expiry & Revocation Checks",
-                "Security-focused Backend"
-            ],
-            link: "https://lnkd.in/g23EDkZE"
-        },
-        {
-            title: "Shortlisted for Round 2 — ML Challenge Hack4Hack 2026",
-            project: "Planet Hunters — Find New Worlds in Starlight",
-            competition: "ML Challenge Hack4Hack 2026",
-            organizer: "Hack4Hack",
-            team: "Team Kaalchakra",
-            type: "Hackathon / ML Challenge",
-            status: "Round 1 Cleared • Shortlisted for Round 2",
-            year: "2026",
-            role: "Machine Learning Engineer",
-            description: "Participated in the ML Challenge Hack4Hack 2026, organized by Hack4Hack, as a member of Team Kaalchakra with Planet Hunters — Find New Worlds in Starlight. Successfully cleared Round 1 and was shortlisted for Round 2 (Certificate of Participation received; Round 2 participation not completed).",
-            resumeTitle: "Hack4Hack 2026 — ML Challenge",
-            resumeDesc: "Participated as a member of Team Kaalchakra; successfully cleared Round 1 and was shortlisted for Round 2 (Round 2 participation not completed).",
-            highlights: [
-                "Successfully cleared Round 1.",
-                "Shortlisted for Round 2 (did not participate in Round 2).",
-                "Participated as a member of Team Kaalchakra.",
-                "Certificate of Participation received.",
-                "Developed Planet Hunters using a heterogeneous Machine Learning ensemble.",
-                "Built an interactive scientific telemetry dashboard."
-            ],
-            tags: [
-                "Machine Learning",
-                "Team Kaalchakra",
-                "Round 1 Cleared",
-                "Round 2 Shortlisted",
-                "Certificate of Participation",
-                "Astronomy Time-Series",
-                "Ensemble Learning",
-                "Python",
-                "Technical Competition"
-            ],
-            certificateUrl: "assets/certificates/hack4hack-2026-ml-challenge.pdf",
-            detailUrl: "planet-hunters.html",
-            githubUrl: "https://github.com/karan-rajput872/Planet-Hunters-Round1",
-            liveUrl: "https://planet-hunters-round1.vercel.app/"
-        },
-        {
-            title: "Unstop — Prompt to Podium: Research. Create. Present.",
-            topic: "Dark Store Private-Label Defence Strategy for a National Dairy Brand in Delhi NCR's Quick-Commerce Ecosystem",
-            project: "Dark Store Private-Label Defence Strategy",
-            platform: "Unstop",
-            competition: "Unstop — Prompt to Podium: Research. Create. Present.",
-            type: "Research & Strategy / Presentation",
-            status: "Completed / Participated",
-            year: "2026",
-            role: "Lead Researcher & Strategist",
-            description: "Successfully completed a competition-based research and business strategy project focused on defending a national dairy brand against private-label competition in Delhi NCR's quick-commerce ecosystem.",
-            resumeTitle: "Unstop — Prompt to Podium: Research. Create. Present.",
-            resumeDesc: "Completed a competition-based research and business strategy project focused on defending a national dairy brand against private-label competition in Delhi NCR's quick-commerce ecosystem (Status: Completed / Participated).",
-            thumbnail: "assets/images/unstop_prompt_to_podium_cover.png",
-            thumbnailAlt: "Dark Store Private-Label Defence Strategy — Unstop Prompt to Podium Presentation Cover Slide",
-            highlights: [
-                "Researched quick-commerce dark store operations across Blinkit, Zepto, and Swiggy Instamart in Delhi NCR.",
-                "Built a 24-month cohort model evaluating unit economics (Base-case ROI -50.6%, 12-month LTV/CAC 1.12x).",
-                "Formulated 5 strategic recommendations prioritizing freshness, traceability, and channel profitability over volume races.",
-                "Delivered a structured 14-slide executive presentation hosted on Kreyato AI for senior FMCG and dairy stakeholders."
-            ],
-            tags: [
-                "Market Research",
-                "Competitive Analysis",
-                "Business Strategy",
-                "Quick Commerce",
-                "Market Positioning",
-                "Strategic Thinking",
-                "Research Synthesis",
-                "Presentation Development",
-                "Business Communication"
-            ],
-            presentationUrl: "https://kreyato.ai/s/8GzJFW3w",
-            liveUrl: "https://prompt-to-podium-dark-store-strategy-priyanshukaran25-5139.vercel.app",
-            liveButtonText: "View Live Case Study",
-            githubUrl: "https://github.com/karan-rajput872/prompt-to-podium-dark-store-strategy",
-            detailUrl: "dark-store-dairy-strategy.html",
-            detailLabel: "Case Study Overview",
-            platformAttribution: "Research and presentation developed with the assistance of <a href=\"https://kreyato.ai/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"achievement-attribution-link\">Kreyato AI</a>."
-        }
-    ]
-};
+// Loaded from data/portfolio-data.js (single source of truth)
+const portfolioData = window.portfolioData || {};
 
 /* ==========================================================================
    2. DYNAMIC RENDERING FUNCTIONS
@@ -895,18 +26,16 @@ const portfolioData = {
  * Source of truth: developer.json (loaded dynamically with portfolioData fallback)
  */
 function renderHero() {
-    const dev = portfolioData.developer || {
+    const dev = portfolioData.profile || portfolioData.developer || {
         name: "Priyanshu Karan",
         role: "Computer Science Engineering Student",
-        tagline: "Building, Learning & Exploring Technology",
-        institution: "Kalinga Institute of Industrial Technology (KIIT)",
-        year: "2nd Year",
+        heroSummary: "Computer Science Engineering student exploring full-stack development, applied AI, and machine learning through practical software projects, research-oriented experimentation, and hackathons.",
         interests: [
-            "Programming",
-            "Web Development",
-            "Artificial Intelligence",
-            "Emerging Technologies",
-            "Cybersecurity"
+            "Full-Stack Web Development",
+            "Applied AI & Agentic Systems",
+            "Machine Learning & Feature Engineering",
+            "Backend Security & Cryptography",
+            "Data Structures & Algorithms"
         ],
         currentStatus: "Learning by Building"
     };
@@ -920,7 +49,6 @@ function renderHero() {
     const heroStatusText = document.getElementById('heroStatusText');
     const heroMetaText = document.getElementById('heroMetaText');
     const heroInterests = document.getElementById('heroInterests');
-    const heroTerminalBody = document.getElementById('heroTerminalBody');
 
     const fullName = dev.name || "Priyanshu Karan";
     const nameParts = fullName.trim().split(/\s+/);
@@ -931,13 +59,13 @@ function renderHero() {
         heroName.textContent = fullName;
     }
 
-    if (heroRole) heroRole.textContent = dev.role || "Computer Science Engineering Student";
+    if (heroRole) heroRole.textContent = dev.headline || dev.role || "Computer Science Engineering Student";
     if (heroTagline) {
-        heroTagline.textContent = dev.heroContent || "Exploring technology, building practical solutions, and continuously developing my skills through hands-on experience.";
+        heroTagline.textContent = dev.heroSummary || dev.heroContent || "Exploring technology, building practical solutions, and continuously developing my skills through hands-on experience.";
     }
-    if (heroStatusText) heroStatusText.textContent = dev.currentStatus || "Open to Opportunities";
+    if (heroStatusText) heroStatusText.textContent = dev.currentStatus || "Learning by Building";
     if (heroMetaText) {
-        heroMetaText.textContent = "2nd Year • B.Tech CSE • KIIT";
+        heroMetaText.textContent = "B.Tech CSE (AI & ML) • KIIT";
     }
 
     // Render Interests with staggered reveal delays & data attributes
@@ -952,23 +80,20 @@ function renderHero() {
 }
 
 /**
- * Render Key Statistics Counter Section (Part 2)
+ * Render Key Statistics Counter Section (Computed Dynamically)
  */
 function renderStats() {
     const container = document.getElementById('statsGrid');
     if (!container) return;
 
-    const projectCount = (portfolioData.projects || []).length || 6;
-    const certCount = (portfolioData.certifications || []).length || 16;
-    const liveDeployments = (portfolioData.projects || []).filter(p => p.liveUrl && p.liveUrl.trim() !== '' && p.liveUrl !== '#').length || 2;
-    const repoCount = 5;
-
-    const statsList = portfolioData.stats || [
-        { label: "PROJECTS BUILT", value: projectCount, displayValue: String(projectCount) },
-        { label: "CERTIFICATES EARNED", value: certCount, displayValue: String(certCount) },
-        { label: "LIVE DEPLOYMENTS", value: liveDeployments, displayValue: String(liveDeployments) },
-        { label: "CODE REPOSITORIES", value: repoCount, suffix: "+", displayValue: `${repoCount}+` }
-    ];
+    const statsList = typeof portfolioData.getMetrics === 'function'
+        ? portfolioData.getMetrics()
+        : [
+            { label: "VERIFIED PROJECTS", value: (portfolioData.projects || []).length, displayValue: String((portfolioData.projects || []).length) },
+            { label: "LIVE DEPLOYMENTS", value: (portfolioData.projects || []).filter(p => p.liveUrl).length, displayValue: String((portfolioData.projects || []).filter(p => p.liveUrl).length) },
+            { label: "CERTIFICATES", value: (portfolioData.certifications || []).length, displayValue: String((portfolioData.certifications || []).length) },
+            { label: "COMPETITIONS", value: (portfolioData.hackathons || []).length, displayValue: String((portfolioData.hackathons || []).length) }
+        ];
 
     container.innerHTML = statsList.map(s => `
         <div class="stat-col" data-target="${s.value}" ${s.suffix ? `data-suffix="${s.suffix}"` : ''} ${s.decimals ? `data-decimals="${s.decimals}"` : ''}>
@@ -1127,41 +252,22 @@ function initHeroReveal() {
  * Render About Section Details
  */
 function renderAbout() {
-    const { personal } = portfolioData;
+    const profile = portfolioData.profile || {};
     const journeyContainer = document.getElementById('aboutJourneyContainer');
     if (!journeyContainer) return;
 
-    if (personal.aboutJourney && personal.aboutJourney.length >= 3) {
-        const p1 = personal.aboutJourney[0];
-        const p2 = personal.aboutJourney[1];
-        const p3 = personal.aboutJourney[2];
-        const quote = personal.philosophy || "I believe meaningful growth comes from curiosity, consistent practice, and the willingness to build, experiment, and learn from every challenge.";
-
+    const paragraphs = profile.aboutNarrative || [];
+    if (paragraphs.length >= 3) {
+        const quote = profile.quote || "I believe the best way to learn technology is to build with it, test assumptions, understand failures, and improve through iteration.";
         journeyContainer.innerHTML = `
-            <p>${p1}</p>
-            <p>${p2}</p>
+            <p>${escapeHTML(paragraphs[0])}</p>
+            <p>${escapeHTML(paragraphs[1])}</p>
             <div class="about-philosophy-box">
-                "${quote}"
+                "${escapeHTML(quote)}"
                 <span class="about-philosophy-author">&mdash; Priyanshu Karan &bull; Learning Philosophy</span>
             </div>
-            <p>${p3}</p>
+            ${paragraphs.slice(2).map(p => `<p>${escapeHTML(p)}</p>`).join('')}
         `;
-    }
-}
-
-/**
- * Asynchronously load developer.json as primary source of truth
- */
-async function loadDeveloperData() {
-    try {
-        const response = await fetch('developer.json');
-        if (response.ok) {
-            const data = await response.json();
-            portfolioData.developer = Object.assign({}, portfolioData.developer, data);
-            renderHero();
-        }
-    } catch (e) {
-        // Fallback already rendered synchronously from portfolioData.developer
     }
 }
 
@@ -1172,30 +278,11 @@ function renderCurrentlyLearning() {
     const container = document.getElementById('currentlyLearningContainer');
     if (!container) return;
 
-    const items = (portfolioData.currentlyExploring && portfolioData.currentlyExploring.length > 0)
-        ? portfolioData.currentlyExploring
-        : [
-            {
-                topic: "Data Structures & Algorithms",
-                description: "Complexity analysis, linear & non-linear structures through active university coursework."
-            },
-            {
-                topic: "JavaScript (ES6+)",
-                description: "Asynchronous paradigms, modern DOM APIs, and scalable web application architectures."
-            },
-            {
-                topic: "AI & Machine Learning",
-                description: "Predictive modeling, tabular algorithms, and competitive challenge problem-solving."
-            },
-            {
-                topic: "Web Development",
-                description: "Responsive frontend engineering, semantic design systems, and web accessibility standards."
-            }
-        ];
+    const items = (portfolioData.skills && portfolioData.skills.currentlyLearning) || [];
 
     container.innerHTML = items.map(item => {
         const title = item.topic || item.title || (typeof item === 'string' ? item : 'Technical Focus');
-        const desc = item.description || item.detail || "Complexity analysis, algorithmic thinking, and hands-on implementation.";
+        const desc = item.description || "Algorithmic thinking and hands-on system implementation.";
         return `
             <li class="exploring-item-box">
                 <div class="exploring-item-top">
@@ -1214,194 +301,69 @@ function renderSkills() {
     const container = document.getElementById('skillsContainer');
     if (!container) return;
 
-    if (!portfolioData.skills || Object.keys(portfolioData.skills).length === 0) {
-        container.innerHTML = `<div class="empty-state">No skills listed yet. Add skills to <code>portfolioData.skills</code> in <code>script.js</code>.</div>`;
+    const categories = (portfolioData.skills && portfolioData.skills.categories) || [];
+    if (categories.length === 0) {
+        container.innerHTML = `<div class="empty-state">No skills listed yet.</div>`;
         return;
     }
 
-    // Authentic Technology SVGs
-    const techIcons = {
-        c: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C programming language logo"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="#00599C"/><path d="M12.5 7.5a4.5 4.5 0 0 0-4.5 4.5 4.5 4.5 0 0 0 4.5 4.5c1.65 0 3.08-.89 3.86-2.22l-1.78-1.03a2.43 2.43 0 0 1-2.08 1.25 2.45 2.45 0 0 1-2.45-2.45 2.45 2.45 0 0 1 2.45-2.45c.86 0 1.62.48 2.02 1.2l1.81-1.05A4.47 4.47 0 0 0 12.5 7.5z" fill="#659AD2"/></svg>`,
-        python: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Python logo"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.006 2.75h5.82v.825H3.852S0 5.768 0 11.884c0 6.115 3.367 5.918 3.367 5.918h2.01v-2.825s-.11-3.367 3.31-3.367h5.688s3.197.052 3.197-3.118V3.118S17.95 0 11.914 0zm-3.2 1.74a1.04 1.04 0 1 1 0 2.08 1.04 1.04 0 0 1 0-2.08z" fill="#3776AB"/><path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.006-2.75h-5.82v-.825h8.174s3.852.463 3.852-5.653c0-6.115-3.367-5.918-3.367-5.918h-2.01v2.825s.11 3.367-3.31 3.367H9.681s-3.197-.052-3.197 3.118v5.334S6.05 24 12.086 24zm3.2-1.74a1.04 1.04 0 1 1 0-2.08 1.04 1.04 0 0 1 0 2.08z" fill="#FFD43B"/></svg>`,
-        html: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HTML5 logo"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0z" fill="#E34F26"/><path d="M12 22.018l7.027-1.948 1.62-18.07H12v20.018z" fill="#EF652A"/><path d="M12 8.76H7.904l.235 2.668H12V8.76zm0 5.347h-2.08l-.133-1.493H7.424l.261 2.94 4.315 1.198V14.107z" fill="#EBEBEB"/><path d="M12 3.424v2.668h7.824l-.235 2.668H12v2.668h5.234l-.495 5.578-4.739 1.315V20.32l6.16-1.708.844-9.376.01-.137.49-5.675H12z" fill="#FFFFFF"/></svg>`,
-        html5: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HTML5 logo"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0z" fill="#E34F26"/><path d="M12 22.018l7.027-1.948 1.62-18.07H12v20.018z" fill="#EF652A"/><path d="M12 8.76H7.904l.235 2.668H12V8.76zm0 5.347h-2.08l-.133-1.493H7.424l.261 2.94 4.315 1.198V14.107z" fill="#EBEBEB"/><path d="M12 3.424v2.668h7.824l-.235 2.668H12v2.668h5.234l-.495 5.578-4.739 1.315V20.32l6.16-1.708.844-9.376.01-.137.49-5.675H12z" fill="#FFFFFF"/></svg>`,
-        css: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSS3 logo"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0z" fill="#1572B6"/><path d="M12 22.018l7.027-1.948 1.62-18.07H12v20.018z" fill="#33A9DC"/><path d="M12 8.76H7.904l.235 2.668H12V8.76zm0 5.347h-2.08l-.133-1.493H7.424l.261 2.94 4.315 1.198V14.107z" fill="#EBEBEB"/><path d="M12 3.424v2.668h7.824l-.235 2.668H12v2.668h5.234l-.495 5.578-4.739 1.315V20.32l6.16-1.708.844-9.376.01-.137.49-5.675H12z" fill="#FFFFFF"/></svg>`,
-        css3: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSS3 logo"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0z" fill="#1572B6"/><path d="M12 22.018l7.027-1.948 1.62-18.07H12v20.018z" fill="#33A9DC"/><path d="M12 8.76H7.904l.235 2.668H12V8.76zm0 5.347h-2.08l-.133-1.493H7.424l.261 2.94 4.315 1.198V14.107z" fill="#EBEBEB"/><path d="M12 3.424v2.668h7.824l-.235 2.668H12v2.668h5.234l-.495 5.578-4.739 1.315V20.32l6.16-1.708.844-9.376.01-.137.49-5.675H12z" fill="#FFFFFF"/></svg>`,
-        javascript: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JavaScript logo"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M6.5 17.5c.3.5.7.8 1.3.8.7 0 1.2-.4 1.2-1.3v-6.5h2v6.6c0 1.9-1.1 2.9-2.9 2.9-1.4 0-2.4-.7-2.8-1.7l1.2-.8zm8.1 2.4c-1.3 0-2.2-.6-2.6-1.6l1.3-.8c.3.5.7.8 1.3.8.6 0 1-.3 1-.7 0-.5-.4-.7-1.2-1-1.4-.5-2.3-1.1-2.3-2.4 0-1.3 1-2.3 2.5-2.3 1.1 0 1.9.4 2.4 1.3l-1.2.8c-.3-.4-.6-.6-1.1-.6-.6 0-.9.3-.9.7 0 .5.3.7 1.1 1 1.5.5 2.4 1.2 2.4 2.5 0 1.5-1.1 2.3-2.7 2.3z" fill="#000000"/></svg>`,
-        git: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Git logo"><path d="M23.546 10.93L13.067.452a1.5 1.5 0 0 0-2.126 0L8.808 2.585l3.25 3.25a2.213 2.213 0 0 1 2.801 2.812l3.134 3.134a2.21 2.21 0 0 1 2.82 2.766 2.22 2.22 0 0 1-3.328 1.037 2.21 2.21 0 0 1-.53-.53l-3.05-3.05v7.228a2.213 2.213 0 1 1-1.8-1.765V9.99a2.22 2.22 0 0 1-1.077-2.887L7.818 3.892.454 11.256a1.5 1.5 0 0 0 0 2.127l10.48 10.48a1.5 1.5 0 0 0 2.125 0l10.487-10.48a1.503 1.503 0 0 0 0-2.453z" fill="#F05032"/></svg>`,
-        github: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GitHub logo"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="#FFFFFF"/></svg>`,
-        ml: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Machine Learning icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
-        genai: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Generative AI icon"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>`,
-        aiTools: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="AI Tools icon"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>`,
-        dataAnalysis: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Data Analysis icon"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
-        dsa: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="DSA icon"><circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="19" r="3"></circle><circle cx="19" cy="19" r="3"></circle><line x1="7.5" y1="17" x2="10.5" y2="7.5"></line><line x1="16.5" y1="17" x2="13.5" y2="7.5"></line></svg>`,
-        web: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Web architecture icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`
-    };
-
-    // Metadata dictionary for technology labels & roles
-    const techMeta = {
-        "c": { name: "C", role: "Procedural & Logic", icon: techIcons.c },
-        "python": { name: "Python", role: "Scripting & Data / ML", icon: techIcons.python },
-        "html": { name: "HTML5", role: "Semantic Markup", icon: techIcons.html5 },
-        "html5": { name: "HTML5", role: "Semantic Markup", icon: techIcons.html5 },
-        "css": { name: "CSS3", role: "Responsive UI", icon: techIcons.css3 },
-        "css3": { name: "CSS3", role: "Responsive UI", icon: techIcons.css3 },
-        "javascript": { name: "JavaScript", role: "DOM & App Logic", icon: techIcons.javascript },
-        "git": { name: "Git", role: "Version Control", icon: techIcons.git },
-        "github": { name: "GitHub", role: "CI/CD & Collaboration", icon: techIcons.github },
-        "machine learning": { name: "Machine Learning", role: "Supervised & Tabular", icon: techIcons.ml },
-        "generative ai": { name: "Generative AI", role: "LLM Workflows", icon: techIcons.genai },
-        "ai-assisted tools": { name: "AI Tools", role: "Claude & Productivity", icon: techIcons.aiTools },
-        "ai tools": { name: "AI Tools", role: "Claude & Productivity", icon: techIcons.aiTools },
-        "data analysis": { name: "Data Analysis", role: "Model Evaluation", icon: techIcons.dataAnalysis }
-    };
-
-    // Category display configuration
-    const categoryConfig = {
-        programming: {
-            title: "Programming",
-            badge: "2 Languages",
-            desc: "Core languages used for foundational algorithms, computational problem solving, and software engineering.",
-            note: "Academic coursework & computational foundations",
-            noteIcon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
-            rowClass: "expertise-card-r1",
-            isTwoCol: false
-        },
-        webDevelopment: {
-            title: "Web Development",
-            badge: "3 Technologies",
-            desc: "Modern web standards applied to build responsive, accessible, and interactive portfolio experiences.",
-            note: "Applied across personal portfolio & web projects",
-            noteIcon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
-            rowClass: "expertise-card-r1",
-            isTwoCol: false
-        },
-        tools: {
-            title: "Tools & Platforms",
-            badge: "2 Platforms",
-            desc: "Industry-standard version control and collaborative development workflows across all active repositories.",
-            note: "Active Git commit history & branch workflows",
-            noteIcon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>`,
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>`,
-            rowClass: "expertise-card-r1",
-            isTwoCol: false
-        },
-        aiMl: {
-            title: "Applied AI & ML Tools",
-            badge: "4 Focus Areas",
-            desc: "Practical exposure to machine learning workflows, tabular model experimentation, and AI tooling.",
-            note: "Supported by Hack4Hack 2026 challenge participation & Be10x workshop",
-            noteIcon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="8.5" y1="7.5" x2="15.5" y2="16.5"></line><line x1="8.5" y1="16.5" x2="15.5" y2="7.5"></line></svg>`,
-            rowClass: "expertise-card-r2",
-            isTwoCol: true
-        }
-    };
-
-    // Render the 4 Core Technical Categories
-    let cardsHtml = Object.entries(portfolioData.skills).map(([key, items]) => {
-        const config = categoryConfig[key] || {
-            title: key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()),
-            badge: `${items.length} Skills`,
-            desc: "Technical competencies and development tooling.",
-            note: "Verified portfolio technologies",
-            noteIcon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
-            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>`,
-            rowClass: "expertise-card-r1",
-            isTwoCol: false
-        };
-
-        const itemsHtml = items.map(skill => {
-            const rawName = typeof skill === 'string' ? skill : skill.name;
-            const lookupKey = rawName.toLowerCase().trim();
-            const meta = techMeta[lookupKey] || {
-                name: rawName,
-                role: typeof skill === 'object' && skill.role ? skill.role : "Technology",
-                icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>`
-            };
-
-            return `
-                <div class="exp-item-row">
-                    <div class="exp-item-left">
-                        <span class="exp-item-icon" aria-hidden="true">${meta.icon}</span>
-                        <span class="exp-item-name">${escapeHTML(meta.name)}</span>
-                    </div>
-                    <span class="exp-item-role">${escapeHTML(meta.role)}</span>
+    let cardsHtml = categories.map(cat => {
+        const itemsHtml = (cat.items || []).map(item => `
+            <div class="exp-item-row">
+                <div class="exp-item-left">
+                    <span class="exp-item-name">${escapeHTML(item.name)}</span>
+                    ${item.note ? `<span class="skill-item-note">${escapeHTML(item.note)}</span>` : ''}
                 </div>
-            `;
-        }).join('');
-
-        const stackClass = config.isTwoCol ? "exp-items-2col" : "exp-items-stack";
+                <span class="exp-item-role">${escapeHTML(item.context || 'Used in projects')}</span>
+            </div>
+        `).join('');
 
         return `
-            <div class="expertise-card ${config.rowClass} reveal">
+            <div class="expertise-card expertise-card-r1 reveal revealed">
                 <div>
                     <div class="exp-card-header">
                         <div class="exp-card-header-left">
-                            <div class="exp-card-icon-box" aria-hidden="true">${config.icon}</div>
-                            <h3 class="exp-card-title">${escapeHTML(config.title)}</h3>
+                            <h3 class="exp-card-title">${escapeHTML(cat.title)}</h3>
                         </div>
-                        <span class="exp-card-badge">${escapeHTML(config.badge)}</span>
+                        <span class="exp-card-badge">${(cat.items || []).length} Skills</span>
                     </div>
-                    <p class="exp-card-desc">${escapeHTML(config.desc)}</p>
-                    <div class="${stackClass}">
+                    ${cat.level ? `<span class="skill-context-tag">${escapeHTML(cat.level)}</span>` : ''}
+                    <div class="exp-items-stack">
                         ${itemsHtml}
                     </div>
                 </div>
-                <div class="exp-context-note">
-                    ${config.noteIcon}
-                    <span>${escapeHTML(config.note)}</span>
-                </div>
             </div>
         `;
     }).join('');
 
-    // Render 5th Card: "Currently Exploring" Learning Roadmap
-    const exploringItems = portfolioData.currentlyExploring || [
-        { topic: "Data Structures & Algorithms", status: "In Progress", description: "Algorithmic thinking, complexity analysis, and linear/non-linear structures.", icon: "dsa" },
-        { topic: "JavaScript (ES6+)", status: "In Progress", description: "Modern asynchronous paradigms, DOM performance, and web app logic.", icon: "javascript" },
-        { topic: "AI / Machine Learning", status: "In Progress", description: "Foundational predictive modeling and competitive challenge problem-solving.", icon: "ml" },
-        { topic: "Web Development", status: "In Progress", description: "Responsive frontend engineering, semantic UI design, and accessibility standards.", icon: "web" }
-    ];
-
-    const exploringHtml = exploringItems.map(item => {
-        const topic = item.topic || item;
-        const desc = item.description || "Active engineering roadmap & practical development.";
-        return `
+    const exploringItems = (portfolioData.skills && portfolioData.skills.currentlyLearning) || [];
+    if (exploringItems.length > 0) {
+        const exploringHtml = exploringItems.map(item => `
             <div class="exploring-mini-card">
                 <div class="exploring-mini-top">
-                    <span class="exploring-mini-title">${escapeHTML(topic)}</span>
+                    <span class="exploring-mini-title">${escapeHTML(item.topic)}</span>
                 </div>
-                <p class="exploring-mini-desc">${escapeHTML(desc)}</p>
+                <p class="exploring-mini-desc">${escapeHTML(item.description || '')}</p>
+            </div>
+        `).join('');
+
+        cardsHtml += `
+            <div class="expertise-card expertise-card-r2 reveal revealed">
+                <div>
+                    <div class="exp-card-header">
+                        <div class="exp-card-header-left">
+                            <h3 class="exp-card-title">Currently Learning</h3>
+                        </div>
+                        <span class="status-pulse-pill"><span class="status-pulse-dot" aria-hidden="true"></span>In Progress</span>
+                    </div>
+                    <p class="exp-card-desc">Core computer science and engineering domains under active study.</p>
+                    <div class="exp-items-2col">
+                        ${exploringHtml}
+                    </div>
+                </div>
             </div>
         `;
-    }).join('');
-
-    cardsHtml += `
-        <div class="expertise-card expertise-card-r2 reveal">
-            <div>
-                <div class="exp-card-header">
-                    <div class="exp-card-header-left">
-                        <div class="exp-card-icon-box" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        </div>
-                        <h3 class="exp-card-title">Currently Exploring</h3>
-                    </div>
-                    <span class="status-pulse-pill"><span class="status-pulse-dot" aria-hidden="true"></span>In Progress</span>
-                </div>
-                <p class="exp-card-desc">Areas I'm actively studying and developing through coursework and projects.</p>
-                <div class="exp-items-2col">
-                    ${exploringHtml}
-                </div>
-            </div>
-            <div class="exp-context-note">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                <span>Continuous engineering roadmap &amp; university curriculum</span>
-            </div>
-        </div>
-    `;
+    }
 
     container.innerHTML = cardsHtml;
 }
@@ -1409,168 +371,140 @@ function renderSkills() {
 /**
  * Render Selected Projects Section (Uniform Content-Driven Cards, Zero Void)
  */
-function renderProjects() {
+function renderProjects(activeFilter = 'all', searchQuery = '') {
     const container = document.getElementById('projectsContainer');
     if (!container) return;
 
-    if (!portfolioData.projects || portfolioData.projects.length === 0) {
-        container.innerHTML = `<div class="empty-state">No projects added yet. Add projects to <code>portfolioData.projects</code> in <code>script.js</code>.</div>`;
+    const allProjects = portfolioData.projects || [];
+    if (allProjects.length === 0) {
+        container.innerHTML = `<div class="empty-state-box">No projects added yet.</div>`;
         return;
     }
 
-    // Sort: featured projects first
-    const sorted = [...portfolioData.projects].sort((a, b) => {
+    const q = (searchQuery || '').trim().toLowerCase();
+    const filtered = allProjects.filter(project => {
+        const matchesFilter = activeFilter === 'all' || (project.filterTags || []).includes(activeFilter);
+        if (!matchesFilter) return false;
+        if (!q) return true;
+        const haystack = [
+            project.title,
+            project.name,
+            project.category,
+            project.shortDescription,
+            project.competition,
+            ...(project.technologies || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state-box">No projects match the selected filter or search query.</div>`;
+        return;
+    }
+
+    const sorted = [...filtered].sort((a, b) => {
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
         return 0;
     });
 
     container.innerHTML = sorted.map((project, index) => {
-        // Status badge class
-        let statusClass = project.statusType;
-        if (!statusClass) {
-            const s = (project.status || '').toLowerCase();
-            if (s.includes('complete')) statusClass = 'completed';
-            else if (s.includes('progress')) statusClass = 'in-progress';
-            else if (s.includes('plan')) statusClass = 'planned';
-            else statusClass = 'development';
-        }
-
-        // Tech stack tags (5-8 tags)
-        const techTagsHtml = (project.technologies || [])
+        let statusClass = project.statusType || 'completed';
+        const techTagsHtml = (project.technologies || []).slice(0, 8)
             .map(tech => `<span class="tech-tag">${escapeHTML(tech)}</span>`)
             .join('');
 
-        // Featured label badge
         const featuredLabel = project.featured ? `<span class="project-featured-label">Featured Project</span>` : '';
+        const taglineText = project.subtitle || '';
+        const taglineHtml = taglineText ? `<div class="project-tagline">${escapeHTML(taglineText)}</div>` : '';
+        const contextHtml = project.competition ? `<span class="project-context">${escapeHTML(project.competition)}</span>` : '';
 
-        // Tagline / Subtitle
-        const taglineText = project.subtitle || project.tagline;
-        const taglineHtml = taglineText
-            ? `<div class="project-tagline">${escapeHTML(taglineText)}</div>`
-            : '';
-
-        // Context badge (e.g. "Internal Round", "Campus Platform")
-        const contextHtml = project.context
-            ? `<span class="project-context">${escapeHTML(project.context)}</span>`
-            : '';
-
-        // Overview paragraph (30-50 words)
-        const overviewText = project.overview || project.description || '';
+        const overviewText = project.shortDescription || project.detailedDescription || '';
         const overviewHtml = overviewText ? `<p class="project-overview">${escapeHTML(overviewText)}</p>` : '';
 
-        // Problem & Solution callout box (20-35 words)
-        const problemSolutionHtml = project.problemSolution
-            ? `
-                <div class="project-solution-box">
-                    <div class="project-solution-header">
-                        <span class="project-solution-tag">Problem & Solution</span>
-                    </div>
-                    <p class="project-solution-text">${escapeHTML(project.problemSolution)}</p>
+        const problemSolutionText = project.problemStatement && project.solution
+            ? `${project.problemStatement} ${project.solution}`
+            : (project.solution || '');
+        const problemSolutionHtml = problemSolutionText ? `
+            <div class="project-solution-box">
+                <div class="project-solution-header">
+                    <span class="project-solution-tag">Problem &amp; Solution</span>
                 </div>
-            `
-            : '';
+                <p class="project-solution-text">${escapeHTML(problemSolutionText)}</p>
+            </div>
+        ` : '';
 
-        // Key capabilities (3-4 bullet points)
-        const capabilitiesList = project.capabilities && project.capabilities.length > 0
-            ? project.capabilities.slice(0, 4)
-            : (project.highlights && project.highlights.length > 0 ? project.highlights.slice(0, 4) : []);
+        const capabilitiesList = (project.features || project.highlights || []).slice(0, 4);
+        const capabilitiesHtml = capabilitiesList.length > 0 ? `
+            <div class="project-capabilities-box">
+                <span class="project-capabilities-label">Key Capabilities</span>
+                <ul class="project-capabilities-list">
+                    ${capabilitiesList.map(cap => `<li><span class="cap-bullet">&bull;</span><span>${escapeHTML(cap)}</span></li>`).join('')}
+                </ul>
+            </div>
+        ` : '';
 
-        const capabilitiesHtml = capabilitiesList.length > 0
-            ? `
-                <div class="project-capabilities-box">
-                    <span class="project-capabilities-label">Key Capabilities</span>
-                    <ul class="project-capabilities-list">
-                        ${capabilitiesList.map(cap => `<li><span class="cap-bullet">•</span><span>${escapeHTML(cap)}</span></li>`).join('')}
-                    </ul>
-                </div>
-            `
-            : '';
-
-        // My Role callout
         const roleHtml = project.role
             ? `<div class="project-role-callout"><strong>My Role:</strong> <span>${escapeHTML(project.role)}</span></div>`
             : '';
 
-        // Action buttons handling
         const buttons = [];
-
-        // Primary Action: Live Demo
         if (project.liveUrl && project.liveUrl.trim() !== '') {
-            const liveLabel = project.liveButtonText || 'Live Demo';
             buttons.push(`
-                <a href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" aria-label="${liveLabel} for ${escapeHTML(project.title)}">
-                    <span>${liveLabel}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <a href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" aria-label="Live Demo for ${escapeHTML(project.title)}">
+                    <span>Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
             `);
         }
 
-        // Secondary Action: GitHub Repository
         if (project.githubUrl && project.githubUrl.trim() !== '') {
-            const githubLabel = project.githubButtonText || 'GitHub Repository';
             buttons.push(`
-                <a href="${escapeHTML(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="${githubLabel} for ${escapeHTML(project.title)}">
-                    <span>${githubLabel}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <a href="${escapeHTML(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="GitHub Repository for ${escapeHTML(project.title)}">
+                    <span>GitHub</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 </a>
             `);
         }
 
-        // Dedicated Project Details / Case Study Link (if exists, e.g. planet-hunters.html)
         if (project.detailUrl && project.detailUrl.trim() !== '') {
-            const detailLabel = project.detailButtonText || 'View Project';
             buttons.push(`
-                <a href="${escapeHTML(project.detailUrl)}" class="btn btn-sm btn-outline" aria-label="${detailLabel} for ${escapeHTML(project.title)}">
-                    <span>${detailLabel}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+                <a href="${escapeHTML(project.detailUrl)}" class="btn btn-sm btn-outline" aria-label="Case study for ${escapeHTML(project.title)}">
+                    <span>Case Study</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
                 </a>
             `);
         }
 
-        // Dedicated Research Presentation Link (e.g. Dark store strategy presentation)
-        if (project.presentationUrl && project.presentationUrl.trim() !== '') {
-            const presLabel = project.presentationButtonText || 'Research Presentation';
-            buttons.push(`
-                <a href="${escapeHTML(project.presentationUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="${presLabel} for ${escapeHTML(project.title)}">
-                    <span>${presLabel}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            `);
-        }
+        buttons.push(`
+            <button type="button" class="btn btn-sm btn-outline project-details-btn" data-project-id="${escapeHTML(project.id || project.slug)}" data-project-index="${index}" data-project-title="${escapeHTML(project.title)}" aria-label="View details: ${escapeHTML(project.title)}">
+                <span>View Details</span>
+            </button>
+        `);
 
-        // View Details Modal button (for deep dive when modal details exist)
-        if (!project.detailUrl && (project.roleDetail || project.keyFeatures || project.securityConcepts || project.metrics)) {
-            buttons.push(`
-                <button type="button" class="btn btn-sm btn-outline project-details-btn" data-project-index="${index}" data-project-title="${escapeHTML(project.title)}" aria-label="View details: ${escapeHTML(project.title)}">
-                    <span>View Details</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                </button>
-            `);
-        }
+        const actionsHtml = `<div class="project-footer">${buttons.join('')}</div>`;
+        const cardClass = project.featured ? 'project-card project-card-featured reveal revealed' : 'project-card reveal revealed';
 
-        // Current Site Indicator
-        if (project.isCurrentSite) {
-            buttons.push(`
-                <span class="project-current-tag">
-                    <span class="pulse-dot" style="width:6px;height:6px;"></span>
-                    <span>Current Portfolio Website</span>
-                </span>
-            `);
-        }
-
-        const actionsHtml = buttons.length > 0 ? `<div class="project-footer">${buttons.join('')}</div>` : '';
-
-        // Card styling class
-        const cardClass = project.featured ? 'project-card project-card-featured reveal' : 'project-card reveal';
-
-        // Image thumbnail linking
         const imageTargetUrl = project.liveUrl || project.detailUrl || project.githubUrl || '';
         const imageHtml = project.image ? `
             <div class="project-thumbnail">
                 ${imageTargetUrl ? `<a href="${escapeHTML(imageTargetUrl)}" ${imageTargetUrl.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="Open ${escapeHTML(project.title)}">` : ''}
-                <img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.imageAlt || project.title)}" loading="lazy">
+                <img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.imageAlt || project.title)}" loading="lazy" width="640" height="360">
                 ${imageTargetUrl ? `</a>` : ''}
+            </div>
+        ` : `
+            <div class="project-thumbnail">
+                <div class="project-placeholder-thumb">
+                    <span class="project-placeholder-label">${escapeHTML(project.status)}</span>
+                    <strong>${escapeHTML(project.name)}</strong>
+                    <span style="font-size:0.8rem;">Architecture &amp; repository prototype</span>
+                </div>
+            </div>
+        `;
+
+        const attrHtml = project.attribution ? `
+            <div class="project-attribution">
+                <span>${escapeHTML(project.attribution.text)} (<a href="${escapeHTML(project.attribution.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.attribution.label)}</a>)</span>
             </div>
         ` : '';
 
@@ -1591,12 +525,7 @@ function renderProjects() {
                 ${problemSolutionHtml}
                 ${capabilitiesHtml}
                 ${roleHtml}
-                ${project.platformAttribution ? `
-                    <div class="project-attribution">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                        <span>${project.platformAttribution}</span>
-                    </div>
-                ` : ''}
+                ${attrHtml}
                 <div class="project-tech-stack">
                     ${techTagsHtml}
                 </div>
@@ -1607,18 +536,88 @@ function renderProjects() {
 }
 
 /**
- * Render Certifications Section (All 16 Real Certificates)
+ * Render Additional & Academic Work
  */
-function renderCertifications() {
+function renderAdditionalWork() {
+    const container = document.getElementById('additionalWorkContainer');
+    if (!container) return;
+    const items = portfolioData.additionalWork || [];
+    container.innerHTML = items.map(item => `
+        <article class="additional-work-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span class="project-category">${escapeHTML(item.category)}</span>
+                <span class="project-status development">${escapeHTML(item.status)}</span>
+            </div>
+            <h4 style="font-size:1rem;color:var(--text-primary);margin-top:4px;">${escapeHTML(item.name)}</h4>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5;">${escapeHTML(item.description)}</p>
+            <div class="project-tech-stack" style="margin-top:6px;">
+                ${(item.technologies || []).map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`).join('')}
+            </div>
+        </article>
+    `).join('');
+}
+
+/**
+ * Render Research & Engineering Explorations Section
+ */
+function renderResearch() {
+    const container = document.getElementById('researchContainer');
+    if (!container) return;
+    const items = portfolioData.research || [];
+    if (items.length === 0) return;
+
+    container.innerHTML = items.map(item => `
+        <article class="research-card reveal revealed">
+            <span class="research-domain">${escapeHTML(item.domain)}</span>
+            <h3 class="research-title">${escapeHTML(item.title)}</h3>
+            <p class="research-block"><strong>Engineering Question:</strong> ${escapeHTML(item.question)}</p>
+            <p class="research-block"><strong>Approach:</strong> ${escapeHTML(item.approach)}</p>
+            <p class="research-block"><strong>Findings:</strong> ${escapeHTML(item.findings)}</p>
+            <div class="research-limitation"><strong>Limitations:</strong> ${escapeHTML(item.limitations)}</div>
+            <div class="project-tech-stack">
+                ${(item.tools || []).map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`).join('')}
+            </div>
+            <div class="research-footer">
+                <span style="font-size:0.82rem;color:var(--text-muted);">Project: <strong>${escapeHTML(item.relatedProject)}</strong></span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-outline project-details-btn" data-project-id="${escapeHTML(item.relatedProjectId)}" aria-label="Inspect ${escapeHTML(item.relatedProject)}">Inspect Project</button>
+                    ${item.link ? `<a href="${escapeHTML(item.link)}" ${item.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-sm btn-primary">Explore</a>` : ''}
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+/**
+ * Render Certifications Section (All 16 Real Certificates with Search & Category Filter)
+ */
+function renderCertifications(activeCategory = 'all', searchQuery = '') {
     const container = document.getElementById('certificationsContainer');
     if (!container) return;
 
-    if (!portfolioData.certifications || portfolioData.certifications.length === 0) {
-        container.innerHTML = `<div class="empty-state">No certifications listed yet. Add certificates to <code>portfolioData.certifications</code> in <code>script.js</code>.</div>`;
+    const allCerts = portfolioData.certifications || [];
+    if (allCerts.length === 0) {
+        container.innerHTML = `<div class="empty-state-box">No certifications listed yet.</div>`;
         return;
     }
 
-    container.innerHTML = portfolioData.certifications.map((cert, index) => {
+    const q = (searchQuery || '').trim().toLowerCase();
+    const indexed = allCerts.map((cert, originalIndex) => ({ cert, originalIndex }));
+    const filtered = indexed.filter(({ cert }) => {
+        const matchesCat = activeCategory === 'all' || cert.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [cert.name, cert.organization, cert.category, cert.type, cert.description].join(' ').toLowerCase();
+        return haystack.includes(q);
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state-box">No certificates match the selected category or search query.</div>`;
+        return;
+    }
+
+    container.innerHTML = filtered.map(({ cert, originalIndex }) => {
+        const index = originalIndex;
         // Build metadata rows (only render non-empty fields to avoid blank placeholders)
         const metaRows = [];
 
@@ -1739,7 +738,7 @@ function renderCertifications() {
         }
 
         return `
-            <div class="cert-card reveal">
+            <div class="cert-card reveal revealed">
                 <div>
                     <div class="cert-header">
                         ${cert.type ? `<span class="cert-type-tag">${cert.type}</span>` : '<span></span>'}
@@ -1864,171 +863,45 @@ function renderAchievements() {
     const container = document.getElementById('achievementsContainer');
     if (!container) return;
 
-    if (!portfolioData.achievements || portfolioData.achievements.length === 0) {
-        container.innerHTML = `<div class="empty-state">No achievements added yet.</div>`;
+    const list = portfolioData.hackathons || portfolioData.achievements || [];
+    if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state-box">No competition records added yet.</div>`;
         return;
     }
 
-    container.innerHTML = portfolioData.achievements.map(ach => {
-        const typeBadge = ach.type ? `<span class="achievement-badge">${escapeHTML(ach.type)}</span>` : (ach.badge ? `<span class="achievement-badge">${escapeHTML(ach.badge)}</span>` : '');
-        const statusBadge = ach.status ? `
-            <span class="achievement-status-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                ${escapeHTML(ach.status)}
-            </span>
-        ` : '';
-        const yearBadge = ach.year ? `<span class="achievement-year-badge">${escapeHTML(ach.year)}</span>` : '';
+    container.innerHTML = list.map(ach => {
+        const statusType = ach.statusType || 'completed';
+        const organizerBadge = ach.organizer ? `<span class="achievement-badge">${escapeHTML(ach.organizer)}</span>` : '';
+        const statusBadge = ach.status ? `<span class="achievement-status-badge ${escapeHTML(statusType)}">${escapeHTML(ach.status)}</span>` : '';
+        const dateBadge = ach.date ? `<span class="achievement-year-badge">${escapeHTML(ach.date)}</span>` : '';
         const roleBadge = ach.role ? `<span class="achievement-role-badge">Role: ${escapeHTML(ach.role)}</span>` : '';
 
-        let projectSubtitle = '';
-        if (ach.topic && ach.platform) {
-            projectSubtitle = `<h4 class="achievement-subtitle">Platform: <span style="color: var(--accent); font-weight: 600;">${escapeHTML(ach.platform)}</span> &bull; Topic: <span>${escapeHTML(ach.topic)}</span></h4>`;
-        } else if (ach.topic) {
-            projectSubtitle = `<h4 class="achievement-subtitle">Topic: <span>${escapeHTML(ach.topic)}</span></h4>`;
-        } else if (ach.project && ach.competition) {
-            projectSubtitle = `<h4 class="achievement-subtitle">Project: <span>${escapeHTML(ach.project)}</span> &bull; <span style="color: var(--text-secondary); font-weight: 500;">${escapeHTML(ach.competition)}</span></h4>`;
-        } else if (ach.project) {
-            projectSubtitle = `<h4 class="achievement-subtitle">Project: <span>${escapeHTML(ach.project)}</span></h4>`;
-        } else if (ach.subtitle) {
-            projectSubtitle = `<h4 class="achievement-subtitle">${escapeHTML(ach.subtitle)}</h4>`;
-        }
+        const subtitleHtml = ach.project
+            ? `<h4 class="achievement-subtitle">Project: <span>${escapeHTML(ach.project)}</span></h4>`
+            : '';
 
-        const thumbnailHtml = ach.thumbnail ? `
-            <div class="achievement-thumbnail-wrap">
-                <a href="${escapeHTML(ach.presentationUrl || ach.detailUrl || '#')}" target="_blank" rel="noopener noreferrer" class="achievement-thumbnail-link" aria-label="Open presentation deck: ${escapeHTML(ach.title)}">
-                    <img src="${escapeHTML(ach.thumbnail)}" alt="${escapeHTML(ach.thumbnailAlt || ach.title)}" class="achievement-thumbnail-img" loading="eager" decoding="async" />
-                    <div class="achievement-thumbnail-overlay">
-                        <span class="achievement-thumbnail-badge">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            View Deck
-                        </span>
-                    </div>
-                </a>
-            </div>
-        ` : '';
+        const tagsHtml = ach.tags && ach.tags.length > 0
+            ? `<div class="achievement-tags" aria-label="Key areas">${ach.tags.map(t => `<span class="achievement-tag">${escapeHTML(t)}</span>`).join('')}</div>`
+            : '';
 
-        const highlightsHtml = ach.highlights && Array.isArray(ach.highlights) && ach.highlights.length > 0 ? `
-            <ul class="achievement-highlights">
-                ${ach.highlights.map(h => `<li>${escapeHTML(h)}</li>`).join('')}
-            </ul>
-        ` : '';
-
-        const tagsHtml = ach.tags && Array.isArray(ach.tags) && ach.tags.length > 0 ? `
-            <div class="achievement-tags" aria-label="Key areas and technologies">
-                ${ach.tags.map(t => `<span class="achievement-tag">${escapeHTML(t)}</span>`).join('')}
-            </div>
-        ` : '';
-
-        const attributionHtml = ach.platformAttribution ? `
-            <div class="achievement-attribution">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                <span>${ach.platformAttribution}</span>
-            </div>
-        ` : '';
-
-        const buttons = [];
-
-        // 1. Dedicated Presentation Link (Unstop / Kreyato)
-        if (ach.presentationUrl && ach.presentationUrl.trim() !== '') {
-            buttons.push(`
-                <a href="${ach.presentationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" aria-label="View research presentation: ${escapeHTML(ach.title)}">
-                    <span>View Research Presentation</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            `);
-        }
-
-        // 2. Dedicated Case Study / Project Detail Link
-        if (ach.detailUrl && ach.detailUrl.trim() !== '') {
-            const btnLabel = ach.detailLabel || "View Project";
-            const btnClass = ach.presentationUrl ? "btn btn-sm btn-outline" : "btn btn-sm btn-primary";
-            buttons.push(`
-                <a href="${ach.detailUrl}" class="${btnClass}" aria-label="${escapeHTML(btnLabel)}: ${escapeHTML(ach.title)}">
-                    <span>${escapeHTML(btnLabel)}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
-                </a>
-            `);
-        } else if (ach.link) {
-            buttons.push(`
-                <a href="${ach.link}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" aria-label="View project: ${escapeHTML(ach.title)}">
-                    <span>View Project</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            `);
-        }
-
-        // Live Project Demo (if verified/configured)
-        if (ach.liveUrl && ach.liveUrl.trim() !== '') {
-            buttons.push(`
-                <a href="${ach.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="View live project: ${escapeHTML(ach.title)}">
-                    <span>Live Demo</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            `);
-        }
-
-        // GitHub Repository Link
-        if (ach.githubUrl && ach.githubUrl.trim() !== '') {
-            buttons.push(`
-                <a href="${ach.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="View GitHub repository: ${escapeHTML(ach.title)}">
-                    <span>GitHub Repository</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-            `);
-        }
-
-        // Modal Details button (for CLICKBAIT / SIH)
-        if (ach.project && ach.project.toUpperCase().includes('CLICKBAIT')) {
-            buttons.push(`
-                <button type="button" class="btn btn-sm btn-outline project-details-btn" data-project-title="CLICKBAIT" aria-label="View CLICKBAIT project details">
-                    <span>View Details</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                </button>
-            `);
-        }
-
-        // Optional official confirmation document/link
-        if (ach.confirmationUrl && ach.confirmationUrl.trim() !== '') {
-            buttons.push(`
-                <a href="${ach.confirmationUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="View official confirmation">
-                    <span>View Confirmation</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                </a>
-            `);
-        }
-
-        // Optional certificate link (e.g. Hack4Hack Certificate of Participation)
-        if (ach.certificateUrl && ach.certificateUrl.trim() !== '') {
-            buttons.push(`
-                <a href="${encodeURI(ach.certificateUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" aria-label="View official certificate: ${escapeHTML(ach.title)}">
-                    <span>View Certificate</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-            `);
-        }
-
-        const actionBtn = buttons.length > 0 ? `<div class="achievement-actions">${buttons.join('')}</div>` : '';
+        const actionHtml = ach.link
+            ? `<div class="achievement-actions"><a href="${escapeHTML(ach.link)}" ${ach.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-sm btn-outline"><span>View Evidence</span></a></div>`
+            : '';
 
         return `
             <div class="achievement-card reveal revealed">
-                <div class="achievement-icon" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34c3.27-.8 5.5-3.71 5.5-7.16 0-1.66-.67-3.16-1.76-4.24l-1.42 1.42C16.89 7.24 17.5 8.29 17.5 9.5c0 2.48-1.79 4.54-4.13 4.93L13 14.5v-1l-.5-.5h-1l-.5.5v1l-.37-.07C8.29 14.04 6.5 11.98 6.5 9.5c0-1.21.61-2.26 1.68-2.82L6.76 5.26C5.67 6.34 5 7.84 5 9.5c0 3.45 2.23 6.36 5.5 7.16z"></path></svg>
-                </div>
                 <div class="achievement-content">
                     <div class="achievement-badges-row">
-                        ${typeBadge}
+                        ${organizerBadge}
                         ${statusBadge}
-                        ${yearBadge}
+                        ${dateBadge}
                         ${roleBadge}
                     </div>
                     <h3 class="achievement-title">${escapeHTML(ach.title)}</h3>
-                    ${projectSubtitle}
+                    ${subtitleHtml}
                     <p class="achievement-desc">${escapeHTML(ach.description)}</p>
-                    ${thumbnailHtml}
-                    ${highlightsHtml}
-                    ${attributionHtml}
                     ${tagsHtml}
-                    ${actionBtn}
+                    ${actionHtml}
                 </div>
             </div>
         `;
@@ -2239,7 +1112,7 @@ async function handleContactSubmit(event) {
                 feedbackBox.innerHTML = `
                     <strong>Delivery Issue</strong>
                     <p style="margin-top: 6px;">${escapeHTML(errorMsg)}</p>
-                    <p style="margin-top: 6px; font-size: 0.85rem; color: var(--text-secondary);">Your entered information has been preserved. You can also contact me directly at <a href="mailto:${portfolioData.contact.email}" style="color: var(--accent); text-decoration: underline;">${portfolioData.contact.email}</a>.</p>
+                    <p style="margin-top: 6px; font-size: 0.85rem; color: var(--text-secondary);">Your entered information has been preserved. Please try again shortly or connect via <a href="${escapeHTML(portfolioData.socialLinks.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">LinkedIn</a>.</p>
                 `;
             }
         }
@@ -2249,7 +1122,7 @@ async function handleContactSubmit(event) {
             feedbackBox.className = 'form-feedback error visible';
             feedbackBox.innerHTML = `
                 <strong>Network Error</strong>
-                <p style="margin-top: 6px;">Unable to reach the server. Please check your internet connection or email me directly at <a href="mailto:${portfolioData.contact.email}" style="color: var(--accent); text-decoration: underline;">${portfolioData.contact.email}</a>.</p>
+                <p style="margin-top: 6px;">Unable to reach the server. Please check your internet connection or connect via <a href="${escapeHTML(portfolioData.socialLinks.linkedin)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">LinkedIn</a>.</p>
             `;
         }
     } finally {
@@ -2284,14 +1157,14 @@ function renderSocialAndContact() {
                         <h3 class="contact-card-title">Contact Information</h3>
                     </div>
                     <div class="contact-item-list">
-                        <!-- Email -->
+                        <!-- Portfolio -->
                         <div class="contact-item">
                             <div class="contact-item-icon" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                             </div>
                             <div class="contact-item-body">
-                                <span class="contact-item-label">Email</span>
-                                <a href="mailto:${contact.email}" class="contact-item-val contact-item-link">${contact.email}</a>
+                                <span class="contact-item-label">Portfolio</span>
+                                <a href="${escapeHTML(contact.portfolio || portfolioData.socialLinks.portfolio)}" target="_blank" rel="noopener noreferrer" class="contact-item-val contact-item-link">portfolio-beta-eight-18.vercel.app</a>
                             </div>
                         </div>
 
@@ -2302,7 +1175,7 @@ function renderSocialAndContact() {
                             </div>
                             <div class="contact-item-body">
                                 <span class="contact-item-label">Location</span>
-                                <span class="contact-item-val">${contact.location}</span>
+                                <span class="contact-item-val">${escapeHTML(contact.location)}</span>
                             </div>
                         </div>
                     </div>
@@ -2396,14 +1269,14 @@ function renderSocialAndContact() {
         }
     }
 
-    // Footer Links (using centralized contact data)
+    // Footer Links (using centralized contact data, no exposed private email)
     if (footerContainer && contact) {
         footerContainer.innerHTML = `
-            <a href="${contact.linkedin}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+            <a href="${escapeHTML(contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
             <span class="footer-sep">&bull;</span>
-            <a href="${contact.github}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+            <a href="${escapeHTML(contact.github)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
             <span class="footer-sep">&bull;</span>
-            <a href="mailto:${contact.email}" class="footer-link">Email</a>
+            <a href="#contact" class="footer-link">Contact Form</a>
         `;
     }
 }
@@ -2415,142 +1288,95 @@ function renderResume() {
     const container = document.getElementById('resumeContainer');
     if (!container) return;
 
-    const { personal, contact, resume, education, skills, projects, certifications, achievements } = portfolioData;
+    const { profile, contact, resume, education, skills, projects, certifications, hackathons } = portfolioData;
+    const person = profile || { name: "Priyanshu Karan" };
 
-    // 1. Primary B.Tech Education
     const btech = education && education[0] ? education[0] : null;
     const class12 = education && education[1] ? education[1] : null;
     const class10 = education && education[2] ? education[2] : null;
+    const courseworkList = (btech && btech.coursework) || [];
 
-    // 2. Verified Coursework List
-    const courseworkList = btech && btech.coursework ? btech.coursework : [
-        "Probability and Statistics (PS)",
-        "Data Structures (DS)",
-        "Digital System Design (DSD)",
-        "Automata and Finite Language (AFL)",
-        "Scientific Technical Writing (STW)",
-        "Industrial 4.0 (IND)"
-    ];
-
-    // 3. Featured & Competition Projects (FindIt, Planet Hunters, Dark Store, CLICKBAIT, Portfolio)
-    const resumeProjects = (projects || []).filter(p =>
-        p.featured || p.isCurrentSite || p.title.toLowerCase().includes('dark store')
-    ).slice(0, 5);
+    // Selected engineering projects with strongest evidence (avoid overcrowding)
+    const resumeProjects = (projects || []).filter(p => p.featured || p.id === 'clickbait').slice(0, 6);
     const projectsHtml = resumeProjects.map(proj => {
-        const isClickbait = proj.title.toUpperCase().includes('CLICKBAIT');
-        const bullets = [];
-
-        if (proj.role) {
-            bullets.push(escapeHTML(proj.role));
-        }
-
-        if (proj.title.toLowerCase().includes('findit')) {
-            bullets.push("Engineered full-stack Smart Lost & Found platform with FastAPI backend, React/TypeScript frontend, AI-powered semantic matching, secure ownership claims, and Cloudinary media management.");
-        } else if (proj.title.toLowerCase().includes('planet hunter')) {
-            bullets.push("Developed an astronomy-focused Machine Learning solution using detector-aware cotrending, 88 domain-engineered features, and a heterogeneous LightGBM, HistGradientBoosting, and CatBoost ensemble. Completed Round 1 and was shortlisted for Round 2 of the HACK4HACK ML Challenge 2026.");
-            bullets.push("Engineered 88 domain-informed features with Camera/CCD cotrending; deployed a 5-fold tri-architecture ensemble (LightGBM, HistGradientBoosting, CatBoost) achieving 0.6455 OOF Macro F1 and 0.6336 detector-channel generalization across 8 classes.");
-            bullets.push("Engineered dual telemetry interfaces (Next.js 16 web application and Python Streamlit mission control) with automated 14-point schema & physics validator ensuring bitwise reproducibility.");
-        } else if (proj.title.toLowerCase().includes('dark store') || proj.title.toLowerCase().includes('prompt to podium')) {
-            bullets.push("Conducted competition-based business strategy research for Unstop Prompt to Podium, examining quick-commerce dark store dynamics, platform private-label competition, and channel margin disparities (4.5% quick commerce vs ~25% traditional retail & D2C) in Delhi NCR.");
-            bullets.push("Constructed a verified 24-month multi-scenario customer cohort model evaluating unit economics (Base-case ROI: -50.6%, Year-1 LTV/CAC: 1.12x on ₹1,148L cumulative investment).");
-            bullets.push("Formulated an actionable 5-point strategic defence framework (freshness moats, batch QR traceability, SKU architecture, and Kirana profit engine protection) supported by a 12-month phased roadmap and enterprise risk register.");
-            bullets.push("Research and presentation developed with the assistance of Kreyato AI.");
-        } else if (isClickbait) {
-            bullets.push("Contributed to backend verification logic (Ed25519 signing/verification, SHA-256 hashing, public-key verification, expiry/revocation checking, and tamper detection) for digital communications.");
-        } else if (proj.isCurrentSite) {
-            bullets.push("Engineered a responsive personal portfolio featuring dynamic Vanilla JavaScript data rendering, custom dark-theme styling, accessible modal viewers, and automated ATS PDF generation with Puppeteer.");
-            bullets.push("Integrated comprehensive showcase hubs for 6 projects, 16 verified certifications, hackathons, and research case studies with continuous CI/CD deployment on Vercel and GitHub Pages.");
-        }
-
+        const bullets = (proj.highlights || proj.features || []).slice(0, 2);
         const bulletsList = bullets.length > 0
-            ? `<ul class="resume-item-bullets">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+            ? `<ul class="resume-item-bullets">${bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}</ul>`
             : '';
-
         const techList = proj.technologies && proj.technologies.length > 0
-            ? `<div class="resume-tech-line"><strong>Technologies:</strong> ${proj.technologies.join(', ')}</div>`
+            ? `<div class="resume-tech-line"><strong>Technologies:</strong> ${escapeHTML(proj.technologies.join(', '))}</div>`
             : '';
-
-        const statusYear = proj.title.toLowerCase().includes('planet hunter') ? '2026' : (proj.status === 'In Development' || proj.status === 'In Progress' ? '2026' : (proj.status || ''));
-        let resumeProjectTitle = proj.title;
-        if (proj.title.toLowerCase().includes('planet hunter')) {
-            resumeProjectTitle = "Planet Hunters — Find New Worlds in Starlight | HACK4HACK 2026";
-        } else if (proj.title.toLowerCase().includes('dark store') || proj.title.toLowerCase().includes('prompt to podium')) {
-            resumeProjectTitle = "Dark Store Private-Label Defence Strategy — Unstop Prompt to Podium";
-        }
 
         return `
             <div class="resume-entry">
                 <div class="resume-entry-header">
                     <div>
-                        <h4 class="resume-entry-title">${escapeHTML(resumeProjectTitle)}</h4>
-                        <span class="resume-entry-subtitle">${escapeHTML(proj.category || '')}</span>
+                        <h4 class="resume-entry-title">${escapeHTML(proj.title)}</h4>
+                        <span class="resume-entry-subtitle">${escapeHTML(proj.role || proj.category || '')}</span>
                     </div>
-                    <span class="resume-entry-date">${escapeHTML(statusYear)}</span>
+                    <span class="resume-entry-date">${escapeHTML(proj.status || '')}</span>
                 </div>
-                <p class="resume-entry-desc">${escapeHTML(proj.description || '')}</p>
+                <p class="resume-entry-desc">${escapeHTML(proj.shortDescription || '')}</p>
                 ${bulletsList}
                 ${techList}
             </div>
         `;
     }).join('');
 
-    // 4. Compact Certifications List
-    const certsHtml = (certifications || []).map(cert => {
-        const dateStr = cert.issueDate || 'Verified';
-        return `
-            <div class="resume-cert-item">
-                <div class="resume-cert-main">
-                    <span class="resume-cert-name">${escapeHTML(cert.name)}</span>
-                    ${cert.organization ? `<span class="resume-cert-issuer">&mdash; ${escapeHTML(cert.organization)}</span>` : ''}
-                    <span class="resume-cert-type">(${escapeHTML(cert.type || 'Certification')})</span>
-                </div>
-                <span class="resume-cert-date">${escapeHTML(dateStr)}</span>
+    const certsHtml = (certifications || []).map(cert => `
+        <div class="resume-cert-item">
+            <div class="resume-cert-main">
+                <span class="resume-cert-name">${escapeHTML(cert.name)}</span>
+                ${cert.organization ? `<span class="resume-cert-issuer">&mdash; ${escapeHTML(cert.organization)}</span>` : ''}
+                <span class="resume-cert-type">(${escapeHTML(cert.type || 'Certification')})</span>
             </div>
-        `;
-    }).join('');
+            <span class="resume-cert-date">${escapeHTML(cert.issueDate || 'Verified')}</span>
+        </div>
+    `).join('');
 
-    // 5. Achievements (Smart India Hackathon 2026, HACK4HACK 2026 & Unstop Prompt to Podium)
-    const achHtml = (achievements || []).map(ach => {
-        const title = ach.resumeTitle || ach.title;
-        const desc = ach.resumeDesc || ach.description;
-        const subtitleText = ach.topic
-            ? `Topic: ${escapeHTML(ach.topic)} &bull; ${escapeHTML(ach.status || '')}`
-            : `Project: ${escapeHTML(ach.project || '')} &bull; ${escapeHTML(ach.status || '')}`;
-        return `
+    // Only include completed/submitted/prototype hackathons (never mark upcoming as completed achievements)
+    const resumeHackathons = (hackathons || []).filter(h => h.statusType !== 'upcoming');
+    const achHtml = resumeHackathons.map(ach => `
         <div class="resume-entry">
             <div class="resume-entry-header">
                 <div>
-                    <h4 class="resume-entry-title">${escapeHTML(title)}</h4>
-                    <span class="resume-entry-subtitle">${subtitleText}</span>
+                    <h4 class="resume-entry-title">${escapeHTML(ach.title)}</h4>
+                    <span class="resume-entry-subtitle">Project: ${escapeHTML(ach.project || '')} &bull; ${escapeHTML(ach.status || '')}</span>
                 </div>
-                <span class="resume-entry-date">${escapeHTML(ach.year || '2026')}</span>
+                <span class="resume-entry-date">${escapeHTML(ach.date || '')}</span>
             </div>
-            <p class="resume-entry-desc">${escapeHTML(desc)}</p>
+            <p class="resume-entry-desc">${escapeHTML(ach.description)}</p>
         </div>
-        `;
-    }).join('');
+    `).join('');
+
+    const skillRowsHtml = ((skills && skills.categories) || []).map(cat => `
+        <div class="resume-skill-row">
+            <span class="resume-skill-key">${escapeHTML(cat.title)}:</span>
+            <span class="resume-skill-value">${escapeHTML((cat.items || []).map(i => i.name).join(', '))}</span>
+        </div>
+    `).join('');
 
     container.innerHTML = `
         <article class="resume-document">
-            <!-- Header -->
+            <!-- Header (No private email exposed client-side) -->
             <header class="resume-header">
-                <h3 class="resume-name">${escapeHTML(personal.name)}</h3>
-                <p class="resume-headline">${escapeHTML(resume.headline || 'Computer Science Engineering Student | AI & ML Enthusiast')}</p>
+                <h3 class="resume-name">${escapeHTML(person.name)}</h3>
+                <p class="resume-headline">${escapeHTML(resume.headline || 'Computer Science Engineering Student (AI & ML)')}</p>
                 <div class="resume-contact-row">
-                    <span><a href="mailto:${contact.email}">${contact.email}</a></span>
+                    <span>${escapeHTML(contact.location)}</span>
                     <span class="resume-dot">&bull;</span>
-                    <span>${contact.location}</span>
+                    <span>Portfolio: <a href="${escapeHTML(contact.portfolio)}" target="_blank" rel="noopener noreferrer">portfolio-beta-eight-18.vercel.app</a></span>
                 </div>
                 <div class="resume-links-row">
-                    <span>LinkedIn: <a href="${contact.linkedin}" target="_blank" rel="noopener noreferrer">${contact.linkedin.replace('https://www.', '')}</a></span>
+                    <span>LinkedIn: <a href="${escapeHTML(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHTML(contact.linkedin.replace('https://www.', ''))}</a></span>
                     <span class="resume-dot">&bull;</span>
-                    <span>GitHub: <a href="${contact.github}" target="_blank" rel="noopener noreferrer">${contact.github.replace('https://', '')}</a></span>
+                    <span>GitHub: <a href="${escapeHTML(contact.github)}" target="_blank" rel="noopener noreferrer">${escapeHTML(contact.github.replace('https://', ''))}</a></span>
                 </div>
             </header>
 
             <!-- Professional Summary -->
             <section class="resume-block">
-                <h4 class="resume-block-title">Professional Summary</h4>
+                <h4 class="resume-block-title">Summary</h4>
                 <p class="resume-text">${escapeHTML(resume.summary)}</p>
             </section>
 
@@ -2565,14 +1391,12 @@ function renderResume() {
                                 <span class="resume-entry-subtitle">${escapeHTML(btech.institution)} &bull; ${escapeHTML(btech.specialization)}</span>
                             </div>
                             <div class="resume-entry-right">
-                                <span class="resume-entry-date">${escapeHTML(btech.startYear)} &ndash; ${escapeHTML(btech.expectedGraduation)}</span>
-                                <span class="resume-highlight-badge">${escapeHTML(btech.academicYear || "2nd Year")}</span>
+                                <span class="resume-highlight-badge">${escapeHTML([btech.academicYear, btech.status].filter(Boolean).join(' • '))}</span>
                             </div>
                         </div>
                     </div>
                 ` : ''}
 
-                <!-- Schooling -->
                 <div class="resume-schooling-grid">
                     ${class12 ? `
                         <div class="resume-school-item">
@@ -2601,25 +1425,7 @@ function renderResume() {
             <section class="resume-block">
                 <h4 class="resume-block-title">Technical Skills</h4>
                 <div class="resume-skills-table">
-                    <div class="resume-skill-row">
-                        <span class="resume-skill-key">Programming:</span>
-                        <span class="resume-skill-value">${(skills.programming || []).map(s => typeof s === 'string' ? s : s.name).join(', ')}</span>
-                    </div>
-                    <div class="resume-skill-row">
-                        <span class="resume-skill-key">Web Development:</span>
-                        <span class="resume-skill-value">${((list) => {
-            const arr = (list || []).map(s => typeof s === 'string' ? s : s.name);
-            return arr.includes('JavaScript') ? arr.join(', ') : `${arr.join(', ')}, JavaScript`;
-        })(skills.webDevelopment)}</span>
-                    </div>
-                    <div class="resume-skill-row">
-                        <span class="resume-skill-key">Core Foundations &amp; Learning:</span>
-                        <span class="resume-skill-value">${(portfolioData.currentlyLearning || []).map(s => typeof s === 'string' ? s : (s.topic || s.title)).join(', ')}</span>
-                    </div>
-                    <div class="resume-skill-row">
-                        <span class="resume-skill-key">Developer Tools:</span>
-                        <span class="resume-skill-value">${(skills.tools || []).map(s => typeof s === 'string' ? s : s.name).join(', ')}</span>
-                    </div>
+                    ${skillRowsHtml}
                 </div>
             </section>
 
@@ -2709,17 +1515,67 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHero();
     renderStats();
     initStatsAnimation();
-    loadDeveloperData();
     initHeroReveal();
     renderAbout();
     renderCurrentlyLearning();
     renderSkills();
     renderProjects();
+    renderAdditionalWork();
+    renderResearch();
     renderCertifications();
     renderEducation();
     renderAchievements();
     renderSocialAndContact();
     renderResume();
+
+    const footerYearEl = document.getElementById('footerYear');
+    if (footerYearEl) {
+        footerYearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // Wire Project Filters & Search
+    let activeProjectFilter = 'all';
+    let projectSearchQuery = '';
+    const projectFiltersEl = document.getElementById('projectFilters');
+    const projectSearchEl = document.getElementById('projectSearchInput');
+    if (projectFiltersEl) {
+        projectFiltersEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            projectFiltersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeProjectFilter = btn.getAttribute('data-filter') || 'all';
+            renderProjects(activeProjectFilter, projectSearchQuery);
+        });
+    }
+    if (projectSearchEl) {
+        projectSearchEl.addEventListener('input', (e) => {
+            projectSearchQuery = e.target.value || '';
+            renderProjects(activeProjectFilter, projectSearchQuery);
+        });
+    }
+
+    // Wire Certificate Filters & Search
+    let activeCertFilter = 'all';
+    let certSearchQuery = '';
+    const certFiltersEl = document.getElementById('certFilters');
+    const certSearchEl = document.getElementById('certSearchInput');
+    if (certFiltersEl) {
+        certFiltersEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            certFiltersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCertFilter = btn.getAttribute('data-cert-filter') || 'all';
+            renderCertifications(activeCertFilter, certSearchQuery);
+        });
+    }
+    if (certSearchEl) {
+        certSearchEl.addEventListener('input', (e) => {
+            certSearchQuery = e.target.value || '';
+            renderCertifications(activeCertFilter, certSearchQuery);
+        });
+    }
 
     // ----------------------------------------------------------------------
     // Step B: Navbar, Lenis Ultra-Smooth Scrolling & Micro-Interactions
@@ -3188,18 +2044,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const openProjectModal = (target) => {
         if (!projectModal) return;
 
-        const sorted = [...portfolioData.projects].sort((a, b) => {
-            if (a.featured && !b.featured) return -1;
-            if (!a.featured && b.featured) return 1;
-            return 0;
-        });
-
+        const allProjects = portfolioData.projects || [];
         let project = null;
-        if (typeof target === 'number' || (typeof target === 'string' && /^\d+$/.test(target.trim()))) {
-            project = sorted[parseInt(target, 10)];
-        }
-        if (!project && typeof target === 'string') {
-            project = sorted.find(p => p.title.toLowerCase().includes(target.toLowerCase()));
+        if (typeof target === 'string') {
+            project = allProjects.find(p => p.id === target || p.slug === target);
+            if (!project && /^\d+$/.test(target.trim())) {
+                project = allProjects[parseInt(target, 10)];
+            }
+            if (!project) {
+                project = allProjects.find(p => (p.title || '').toLowerCase().includes(target.toLowerCase()));
+            }
+        } else if (typeof target === 'number') {
+            project = allProjects[target];
         }
         if (!project) return;
 
@@ -3224,11 +2080,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>`
             ];
 
-            if (project.context) {
+            if (project.competition) {
                 metaItems.push(`
                     <div class="project-modal-meta-item">
                         <span class="project-modal-meta-label">Context</span>
-                        <span class="project-modal-meta-value">${escapeHTML(project.context)}</span>
+                        <span class="project-modal-meta-value">${escapeHTML(project.competition)}</span>
                     </div>
                 `);
             }
@@ -3236,14 +2092,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (project.role) {
                 metaItems.push(`
                     <div class="project-modal-meta-item">
-                        <span class="project-modal-meta-label">My Contribution</span>
+                        <span class="project-modal-meta-label">My Role</span>
                         <span class="project-modal-meta-value">${escapeHTML(project.role)}</span>
                     </div>
                 `);
             }
 
             const imageBannerHtml = project.image ? `
-                <div class="project-modal-image-banner" style="margin-bottom: 20px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); aspect-ratio: 16 / 9; max-height: 240px; background: rgba(0,0,0,0.3);">
+                <div class="project-modal-image-banner" style="margin-bottom: 20px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); aspect-ratio: 16 / 9; max-height: 260px; background: rgba(0,0,0,0.3);">
                     <img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.imageAlt || project.title)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy">
                 </div>
             ` : '';
@@ -3251,119 +2107,61 @@ document.addEventListener('DOMContentLoaded', () => {
             const overviewHtml = `
                 ${imageBannerHtml}
                 <div class="project-modal-section">
-                    <h4 class="project-modal-section-title">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                        Project Overview
-                    </h4>
-                    <p>${escapeHTML(project.overview || project.description)}</p>
+                    <h4 class="project-modal-section-title">Project Overview</h4>
+                    <p>${escapeHTML(project.detailedDescription || project.shortDescription)}</p>
                 </div>
             `;
 
-            let problemSolutionModalHtml = '';
-            if (project.problemSolution) {
-                problemSolutionModalHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                            Problem & Solution
-                        </h4>
-                        <p>${escapeHTML(project.problemSolution)}</p>
-                    </div>
-                `;
-            }
+            const problemSolutionModalHtml = (project.problemStatement || project.solution) ? `
+                <div class="project-modal-section">
+                    <h4 class="project-modal-section-title">Problem &amp; Solution</h4>
+                    ${project.problemStatement ? `<p><strong>Problem:</strong> ${escapeHTML(project.problemStatement)}</p>` : ''}
+                    ${project.solution ? `<p style="margin-top:6px;"><strong>Solution:</strong> ${escapeHTML(project.solution)}</p>` : ''}
+                </div>
+            ` : '';
 
-            let keyFeaturesHtml = '';
-            if (project.keyFeatures && project.keyFeatures.length > 0) {
-                keyFeaturesHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                            Key Features
-                        </h4>
-                        <ul class="project-modal-list">
-                            ${project.keyFeatures.map(feat => `<li>${escapeHTML(feat)}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
+            const archHtml = project.architecture ? `
+                <div class="project-modal-section">
+                    <h4 class="project-modal-section-title">Technical Architecture</h4>
+                    <p>${escapeHTML(project.architecture)}</p>
+                </div>
+            ` : '';
 
-            let capabilitiesHtml = '';
-            if (project.capabilities && project.capabilities.length > 0) {
-                capabilitiesHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-                            Core Capabilities
-                        </h4>
-                        <ul class="project-modal-list">
-                            ${project.capabilities.map(cap => `<li>${escapeHTML(cap)}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
+            const keyFeaturesHtml = (project.features && project.features.length > 0) ? `
+                <div class="project-modal-section">
+                    <h4 class="project-modal-section-title">Key Features</h4>
+                    <ul class="project-modal-list">
+                        ${project.features.map(feat => `<li>${escapeHTML(feat)}</li>`).join('')}
+                    </ul>
+                </div>
+            ` : '';
 
-            let teamContextHtml = '';
-            if (project.teamContext) {
-                teamContextHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                            Team & Implementation Context
-                        </h4>
-                        <p>${escapeHTML(project.teamContext)}</p>
-                    </div>
-                `;
-            }
+            const decisionsHtml = (project.engineeringDecisions || project.challenges || project.limitations) ? `
+                <div class="project-modal-section">
+                    <h4 class="project-modal-section-title">Engineering Decisions &amp; Limitations</h4>
+                    ${project.engineeringDecisions ? `<p><strong>Decision:</strong> ${escapeHTML(project.engineeringDecisions)}</p>` : ''}
+                    ${project.challenges ? `<p style="margin-top:6px;"><strong>Challenges:</strong> ${escapeHTML(project.challenges)}</p>` : ''}
+                    ${project.limitations ? `<p style="margin-top:6px;color:var(--text-muted);"><strong>Limitations:</strong> ${escapeHTML(project.limitations)}</p>` : ''}
+                </div>
+            ` : '';
 
-            let roleHtml = '';
-            if (project.roleDetail || (project.securityConcepts && project.securityConcepts.length > 0)) {
-                const securityList = project.securityConcepts && project.securityConcepts.length > 0
-                    ? `<div style="margin-top: 10px;">
-                        <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px;">Key Security Concepts Implemented:</span>
-                        <ul class="project-modal-list" style="margin-top: 8px;">
-                            ${project.securityConcepts.map(c => `<li>${escapeHTML(c)}</li>`).join('')}
-                        </ul>
-                       </div>`
-                    : '';
-
-                roleHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                            My Contribution — ${escapeHTML(project.role || 'Developer')}
-                        </h4>
-                        ${project.roleDetail ? `<p>${escapeHTML(project.roleDetail)}</p>` : ''}
-                        ${securityList}
-                    </div>
-                `;
-            }
+            const metricsHtml = (project.metrics && project.metrics.length > 0) ? `
+                <div class="project-modal-section">
+                    <h4 class="project-modal-section-title">Verified Metrics &amp; Scope</h4>
+                    <ul class="project-modal-list">
+                        ${project.metrics.map(m => `<li>${escapeHTML(m)}</li>`).join('')}
+                    </ul>
+                </div>
+            ` : '';
 
             const techHtml = project.technologies && project.technologies.length > 0 ? `
                 <div class="project-modal-section">
-                    <h4 class="project-modal-section-title">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        Technologies & Concepts
-                    </h4>
+                    <h4 class="project-modal-section-title">Technology Stack</h4>
                     <div class="project-modal-tech-stack">
                         ${project.technologies.map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`).join('')}
                     </div>
                 </div>
             ` : '';
-
-            let metricsHtml = '';
-            if (project.metrics && project.metrics.length > 0) {
-                metricsHtml = `
-                    <div class="project-modal-section">
-                        <h4 class="project-modal-section-title">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                            Key Verified Metrics & Validation
-                        </h4>
-                        <ul class="project-modal-list">
-                            ${project.metrics.map(m => `<li>${escapeHTML(m)}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
 
             projectModalBody.innerHTML = `
                 <div class="project-modal-body">
@@ -3375,11 +2173,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     ${overviewHtml}
                     ${problemSolutionModalHtml}
+                    ${archHtml}
                     ${keyFeaturesHtml}
-                    ${capabilitiesHtml}
                     ${metricsHtml}
-                    ${teamContextHtml}
-                    ${roleHtml}
+                    ${decisionsHtml}
                     ${techHtml}
                 </div>
             `;
@@ -3452,9 +2249,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (event) => {
         const targetBtn = event.target.closest('.project-details-btn');
         if (targetBtn) {
+            const id = targetBtn.getAttribute('data-project-id');
             const title = targetBtn.getAttribute('data-project-title');
             const index = targetBtn.getAttribute('data-project-index');
-            if (title) {
+            if (id) {
+                openProjectModal(id);
+            } else if (title) {
                 openProjectModal(title);
             } else if (index !== null) {
                 openProjectModal(parseInt(index, 10));

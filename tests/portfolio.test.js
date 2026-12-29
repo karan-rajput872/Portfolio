@@ -1,0 +1,122 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { execSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..');
+
+function loadPortfolioData() {
+    const code = fs.readFileSync(path.join(root, 'data/portfolio-data.js'), 'utf8');
+    const sandbox = { window: {} };
+    vm.createContext(sandbox);
+    vm.runInContext(code, sandbox);
+    return sandbox.window.portfolioData;
+}
+
+test('JS files pass Node syntax check', () => {
+    const files = ['data/portfolio-data.js', 'js/theme.js', 'script.js', 'api/contact.js', 'server.js'];
+    for (const f of files) {
+        execSync(`node --check "${path.join(root, f)}"`, { stdio: 'pipe' });
+    }
+});
+
+test('Portfolio data integrity: unique projects, valid URLs, existing assets', () => {
+    const data = loadPortfolioData();
+    assert.ok(data, 'portfolioData should be defined');
+    assert.equal(data.projects.length, 9, 'Expected 9 verified headline projects');
+
+    const ids = new Set();
+    const slugs = new Set();
+    for (const p of data.projects) {
+        assert.ok(p.id && p.slug && p.title, `Project missing id/slug/title: ${JSON.stringify(p)}`);
+        assert.ok(!ids.has(p.id), `Duplicate project id: ${p.id}`);
+        assert.ok(!slugs.has(p.slug), `Duplicate project slug: ${p.slug}`);
+        ids.add(p.id);
+        slugs.add(p.slug);
+
+        if (p.githubUrl) assert.match(p.githubUrl, /^https:\/\//, `Invalid githubUrl on ${p.id}`);
+        if (p.liveUrl) assert.match(p.liveUrl, /^https:\/\//, `Invalid liveUrl on ${p.id}`);
+        if (p.image) {
+            assert.ok(fs.existsSync(path.join(root, p.image)), `Missing project image: ${p.image}`);
+        }
+        if (p.detailUrl) {
+            assert.ok(fs.existsSync(path.join(root, p.detailUrl)), `Missing detail page: ${p.detailUrl}`);
+        }
+    }
+});
+
+test('Certifications integrity: all 16 files exist with zero duplicates', () => {
+    const data = loadPortfolioData();
+    assert.equal(data.certifications.length, 16, 'Expected 16 verified certificates');
+    const seenFiles = new Set();
+    for (const cert of data.certifications) {
+        assert.ok(cert.certificateFile, `Missing certificateFile for ${cert.name}`);
+        assert.ok(!seenFiles.has(cert.certificateFile), `Duplicate certificateFile: ${cert.certificateFile}`);
+        seenFiles.add(cert.certificateFile);
+        assert.ok(fs.existsSync(path.join(root, cert.certificateFile)), `Certificate file not found: ${cert.certificateFile}`);
+    }
+});
+
+test('Dynamic metrics match underlying records', () => {
+    const data = loadPortfolioData();
+    const metrics = data.getMetrics();
+    const map = Object.fromEntries(metrics.map(m => [m.id, m.value]));
+    assert.equal(map.projects, data.projects.length);
+    assert.equal(map.certifications, data.certifications.length);
+    assert.equal(map.deployments, data.projects.filter(p => p.liveUrl).length);
+    assert.equal(map.hackathons, data.hackathons.filter(h => h.statusType !== 'upcoming').length);
+});
+
+test('Privacy: private email is not exposed in frontend files', () => {
+    const frontendFiles = [
+        'index.html',
+        'data/portfolio-data.js',
+        'js/theme.js',
+        'script.js',
+        'style.css',
+        'css/extensions.css',
+        'developer.json'
+    ];
+    for (const f of frontendFiles) {
+        const content = fs.readFileSync(path.join(root, f), 'utf8');
+        assert.ok(!content.includes('priyanshukaran25@gmail.com'), `Private email exposed in ${f}`);
+    }
+});
+
+test('SEO metadata and discovery files are configured', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    assert.ok(html.includes('<link rel="canonical" href="https://portfolio-beta-eight-18.vercel.app/">'));
+    assert.ok(html.includes('application/ld+json'));
+    assert.ok(!html.includes('karan-rajput872.github.io/Portfolio/'), 'Obsolete GitHub Pages canonical still present in index.html');
+    assert.ok(fs.existsSync(path.join(root, 'robots.txt')));
+    assert.ok(fs.existsSync(path.join(root, 'sitemap.xml')));
+});
+
+test('Contact API enforces POST, validation, and honeypot safely', async () => {
+    const handler = require(path.join(root, 'api/contact.js'));
+    function createMockRes() {
+        return {
+            statusCode: null,
+            headers: {},
+            body: '',
+            setHeader(k, v) { this.headers[k] = v; },
+            writeHead(code, hdrs) { this.statusCode = code; if (hdrs) Object.assign(this.headers, hdrs); },
+            end(data) { this.body = data ? JSON.parse(data) : null; }
+        };
+    }
+
+    const resGet = createMockRes();
+    await handler({ method: 'GET', headers: {} }, resGet);
+    assert.equal(resGet.statusCode, 405);
+
+    const resBad = createMockRes();
+    await handler({ method: 'POST', headers: {}, body: { name: 'A', email: 'bad', subject: 'Hi', message: 'short' } }, resBad);
+    assert.equal(resBad.statusCode, 400);
+
+    const resBot = createMockRes();
+    await handler({ method: 'POST', headers: {}, body: { _gotcha: 'bot', name: 'Bot', email: 'bot@example.com', subject: 'Spam', message: 'Spam message' } }, resBot);
+    assert.equal(resBot.statusCode, 200);
+    assert.equal(resBot.body.success, true);
+});
