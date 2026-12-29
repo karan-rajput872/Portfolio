@@ -885,7 +885,10 @@ function renderAchievements() {
         const statusBadge = ach.status ? `<span class="achievement-status-badge ${escapeHTML(statusType)}">${escapeHTML(ach.status)}</span>` : '';
         const dateBadge = ach.date ? `<span class="achievement-year-badge">${escapeHTML(ach.date)}</span>` : '';
         const venueBadge = ach.venue ? `<span class="achievement-venue-badge">Venue: ${escapeHTML(ach.venue)}</span>` : '';
-        const roleBadge = ach.role ? `<span class="achievement-role-badge">Role: ${escapeHTML(ach.role)}</span>` : '';
+        const isLeaderRole = ach.role && /team leader/i.test(ach.role);
+        const roleBadge = ach.role
+            ? `<span class="achievement-role-badge${isLeaderRole ? ' achievement-role-badge--leader' : ''}">Role: ${escapeHTML(ach.role)}</span>`
+            : '';
 
         const subtitleHtml = ach.project
             ? `<h4 class="achievement-subtitle">Project: <span>${escapeHTML(ach.project)}</span></h4>`

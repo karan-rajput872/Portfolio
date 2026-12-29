@@ -139,11 +139,16 @@ test('Hackathons & Competitions reconciliation, new entries, and integrity', () 
     // Code Relay 5.0
     const cr = hackathons.find(h => h.title === 'Code Relay 5.0');
     assert.ok(cr, 'Code Relay 5.0 should be present');
+    assert.equal(cr.role, 'Team Leader');
     assert.equal(cr.statusType, 'shortlisted');
     assert.equal(cr.status, 'Round 2 Selected');
     assert.equal(cr.venue, 'IIT Bhubaneswar');
+    assert.match(cr.description, /Team Leader/i);
     assert.match(cr.description, /Round 1/i);
     assert.match(cr.description, /Round 2/i);
+    assert.ok(cr.tags.includes('Team Leader'));
+    assert.ok(cr.tags.includes('Round 1 Completed'));
+    assert.ok(cr.tags.includes('Round 2 Selected'));
 
     // Upcoming distinction
     const upcoming = hackathons.filter(h => h.statusType === 'upcoming');

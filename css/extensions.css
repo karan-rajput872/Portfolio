@@ -484,6 +484,19 @@
     box-shadow: inset 0 2px 0 rgba(234, 88, 12, 0.7);
 }
 
+.achievement-role-badge--leader {
+    background: rgba(249, 115, 22, 0.16);
+    color: #fdba74;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    font-weight: 600;
+}
+
+[data-theme="light"] .achievement-role-badge--leader {
+    background: rgba(234, 88, 12, 0.12);
+    color: #9a3412;
+    border-color: rgba(234, 88, 12, 0.35);
+}
+
 /* --------------------------------------------------------------------------
    8. TECHNICAL EXPERTISE REFINEMENT (ICONS, CARDS, GRID, OVERFLOW FIX)
    -------------------------------------------------------------------------- */

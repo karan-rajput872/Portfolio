@@ -679,12 +679,12 @@ window.portfolioData = {
             date: "",
             venue: "IIT Bhubaneswar",
             project: "",
-            role: "Participant",
+            role: "Team Leader",
             status: "Round 2 Selected",
             statusType: "shortlisted",
             milestone: true,
-            description: "Successfully completed Round 1 and progressed to Round 2 (upcoming stage at IIT Bhubaneswar).",
-            tags: ["Round 1 Completed", "Round 2 Selected", "Venue: IIT Bhubaneswar"],
+            description: "Served as Team Leader, successfully completed Round 1, and earned selection for Round 2 at IIT Bhubaneswar.",
+            tags: ["Team Leader", "Round 1 Completed", "Round 2 Selected", "IIT Bhubaneswar"],
             link: ""
         },
         {
